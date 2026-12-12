@@ -17,6 +17,7 @@ export const projects: AppProject[] = [
       "Vendor dashboard for inventory, shows, and orders, plus in-person POS via Stripe Terminal",
       "Shared Zod contracts and design tokens across web, mobile, and API in one monorepo",
     ],
+    url: "https://carddojo.app",
     mockupId: "carddojo",
     category: "mobile",
     badgeLabels: ["Marketplace"],
