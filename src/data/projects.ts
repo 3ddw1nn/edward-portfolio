@@ -2,6 +2,47 @@ import type { AppProject, WorkExperience } from "@/types";
 
 export const projects: AppProject[] = [
   {
+    id: 14,
+    title: "CardDojo",
+    year: "2026",
+    description:
+      "A two-sided trading card marketplace where every graded slab carries a scannable price and ownership history.",
+    longDescription:
+      "CardDojo is a marketplace for Pokémon and TCG collectors and the independent vendors who sell at card shows. A phone scanner identifies raw cards and graded slabs (including PSA cert scans) and pulls live market prices and recent sold comps. Vendors attach QR stickers to their slabs, creating an append-only history of price, past sales, and stolen reports that buyers can check at the booth or online. Vendors manage inventory, show schedules, and orders from a web dashboard and sell in person from the app's point-of-sale tab.",
+    technologies: ["Next.js", "React Native", "Expo", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Supabase", "Stripe", "ONNX Runtime", "Turborepo"],
+    features: [
+      "On-device card and slab scanner with PSA cert lookup",
+      "Market prices and sold comps merged from several data sources",
+      "QR stickers that give each slab a verifiable chain of custody and stolen-report check",
+      "Vendor dashboard for inventory, shows, and orders, plus in-person POS via Stripe Terminal",
+      "Shared Zod contracts and design tokens across web, mobile, and API in one monorepo",
+    ],
+    mockupId: "carddojo",
+    category: "mobile",
+    badgeLabels: ["Marketplace"],
+  },
+  {
+    id: 13,
+    title: "Post Train",
+    year: "2026",
+    description:
+      "A social media cross-poster: compose once, then schedule and publish to every platform from one dashboard.",
+    longDescription:
+      "Post Train lets creators and small teams write a post once and send it to X, LinkedIn, Bluesky, Mastodon, and more, either at set times or through timezone-aware queue slots. It uses real OAuth connections for each platform and tracks every post from draft to scheduled to posted. A built-in content studio generates AI talking-head videos and composites clips, metered in credits. Paid plans run on Stripe and include a public API, MCP access, team workspaces, and signed webhooks.",
+    technologies: ["Next.js", "React", "TypeScript", "Convex", "Stripe", "Cloudflare R2", "Replicate", "FFmpeg", "Render"],
+    features: [
+      "Real OAuth publishing to X, LinkedIn, Bluesky, Mastodon, and more",
+      "Timezone-aware queue slots and real-time post status tracking",
+      "AI UGC video studio with stock and custom avatar personas",
+      "Four-tier Stripe billing with credit-metered video generation",
+      "Public API v1 and MCP access with hashed keys, rate limits, and HMAC-signed webhooks",
+    ],
+    url: "https://posttrain.app",
+    mockupId: "posttrain",
+    category: "web",
+    badgeLabels: ["AI platform"],
+  },
+  {
     id: 12,
     title: "ClosedAI",
     year: "2026",

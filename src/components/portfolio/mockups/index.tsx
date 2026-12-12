@@ -6,6 +6,8 @@ import { JobSignalMockup } from "./JobSignalMockup";
 import { ContentDeskMockup } from "./ContentDeskMockup";
 import { BloomStudiosMockup } from "./BloomStudiosMockup";
 import { ClosedAIMockup } from "./ClosedAIMockup";
+import { PostTrainMockup } from "./PostTrainMockup";
+import { CardDojoMockup } from "./CardDojoMockup";
 
 export const mockupsByProjectId: Record<string, ComponentType> = {
   trovr: TrovrMockup,
@@ -15,4 +17,6 @@ export const mockupsByProjectId: Record<string, ComponentType> = {
   contentdesk: ContentDeskMockup,
   "bloom-studios": BloomStudiosMockup,
   closedai: ClosedAIMockup,
+  posttrain: PostTrainMockup,
+  carddojo: CardDojoMockup,
 };
