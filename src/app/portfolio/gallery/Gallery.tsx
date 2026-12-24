@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { collections } from "@/data/illustrations";
+import { collections } from "@/data/gallery";
 import type { Illustration } from "@/types";
 
 /*
@@ -163,6 +163,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: React.RefObject<boolean>; paused: boolean; onOpen: (art: Illustration) => void; onRoom: (room: number) => void; onFail: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const step = useRef<(by: number) => void>(() => {});
+  const enter = useRef<(room: number) => void>(() => {});
   const [room, setRoom] = useState(0);
   const [near, setNear] = useState(false);
   const [ready, setReady] = useState(false);
@@ -289,7 +290,7 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
 
     const hung = pieces.map((p) => {
       const picture = texture()!;
-      if (p.art) load(p.art.src.replace("/art/", "/art/wall/"), picture);
+      if (p.art) load(p.art.src.replace(/^\/(art|arch)\//, "/$1/wall/"), picture);
       return { ...p, picture, label: null as WebGLTexture | null, full: false };
     });
     const fonts = getComputedStyle(document.documentElement);
@@ -309,9 +310,9 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
               g.font = `58px ${display}`;
               g.fillText(art.title, 28, 78, 584);
               g.font = `30px ${body}`;
-              g.fillText("Edward Lee", 28, 128);
+              g.fillText(art.client ? `For ${art.client}` : "Edward Lee", 28, 128, 584);
               g.fillStyle = "#77736a";
-              g.fillText(`${art.medium}, ${art.year}`, 28, 172, 584);
+              g.fillText([art.medium, art.year].filter(Boolean).join(", "), 28, 172, 584);
             }),
           );
         } else
@@ -335,7 +336,10 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
     const middle = (STAND - 0.24 + ARC) * (RING + HALF); // the bit of wall you are walking past
     const goal = { x: 0, z: 0, y: 1.95, yaw: 0 };
     const cam = { ...goal };
-    let offset = middle + 1.5 - pieces[0].s;
+    // "/portfolio/gallery#architecture" starts you in that room
+    const door = Math.max(0, collections.findIndex(({ title }) => location.hash === `#${title.toLowerCase().replace(/\W+/g, "-")}`));
+    const entrance = (room: number) => middle + 1.5 - pieces.find((p) => p.room === room)!.s;
+    let offset = entrance(door);
     let to = offset;
     let focus = -1;
     let current = -1;
@@ -380,6 +384,12 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
       const d = hung[focus].s - hung[i].s;
       to += d - LOOP * Math.round(d / LOOP); // the next picture slides to where this one hangs
       setFocus(i);
+    };
+
+    enter.current = (room) => {
+      setFocus(-1);
+      const d = entrance(room) - to;
+      to += d - LOOP * Math.floor(d / LOOP); // always walk forwards
     };
 
     const inside = (x: number, z: number) => {
@@ -627,16 +637,21 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
         ref={canvas}
         tabIndex={0}
         role="img"
-        aria-label="A curved gallery wall hung with Edward's illustrations. Use the arrow keys to walk, Enter to step closer and Escape to step back. The list view has every piece as text and images."
+        aria-label="A curved gallery wall hung with Edward's art and architectural renderings. Use the arrow keys to walk, Enter to step closer and Escape to step back. The list view has every piece as text and images."
         className="block h-full w-full touch-pan-y focus-visible:outline-offset-[-4px]"
       />
       <div className={`pointer-events-none absolute inset-0 transition-[opacity,color] duration-700 ${ready ? "opacity-100" : "opacity-0"} ${near ? "text-[#f4f0e6] landscape:text-pitch" : "text-[#f4f0e6]"}`}>
         <div className="absolute inset-x-4 bottom-[5svh] text-center">
           <p className="font-medium">Walking past</p>
           <p className="mt-1 font-display text-4xl md:text-5xl">{collections[room].title}</p>
-          <button onClick={() => onRoom(room)} disabled={!ready} className="pointer-events-auto mt-2 font-semibold underline underline-offset-4 hover:text-vermilion">
-            See the collection
-          </button>
+          <div className="pointer-events-auto mx-auto mt-2 flex w-fit gap-6 font-semibold">
+            <button onClick={() => onRoom(room)} disabled={!ready} className="underline underline-offset-4 hover:text-vermilion">
+              See the list
+            </button>
+            <button onClick={() => enter.current((room + 1) % collections.length)} disabled={!ready} className="underline underline-offset-4 hover:text-vermilion">
+              Next room
+            </button>
+          </div>
         </div>
         <div className="absolute bottom-[19svh] right-4 flex flex-col items-end gap-4 md:bottom-[5svh] md:right-14">
           <div className="flex gap-2">

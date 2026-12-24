@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { collections, illustrations } from "@/data/illustrations";
+import { collections, illustrations } from "@/data/gallery";
 import { CompareSlider } from "@/components/shared/CompareSlider";
 import { ImageModal } from "@/components/shared/ImageModal";
 import type { Illustration } from "@/types";
@@ -13,7 +13,7 @@ const pairs = [
   ["Akira Ink", "Akira"],
 ].map((pair) => pair.map((title) => illustrations.find((i) => i.title === title)!));
 
-export default function IllustrationsPage() {
+export default function GalleryPage() {
   const [selected, setSelected] = useState<Illustration | null>(null);
   const [list, setList] = useState(false);
   const [room, setRoom] = useState<number | null>(null); // collection to land on in the list
@@ -31,9 +31,9 @@ export default function IllustrationsPage() {
 
   return (
     <div className="bg-pitch">
-      <h1 className="sr-only">Illustration</h1>
+      <h1 className="sr-only">Gallery</h1>
       <div className="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 rounded-full bg-pitch/90 p-1 font-semibold md:top-12">
-        {["Gallery", "List"].map((name, i) => (
+        {["Walk", "List"].map((name, i) => (
           <button key={name} aria-pressed={list === !!i} onClick={() => show(!!i)} className="rounded-full px-4 py-1.5 transition-colors aria-pressed:bg-tan aria-pressed:text-pitch">
             {name}
           </button>

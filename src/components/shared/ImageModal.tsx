@@ -24,7 +24,8 @@ export function ImageModal({ image, onClose }: { image: Illustration; onClose: (
         <div className="pointer-events-auto md:w-80 md:shrink-0">
           <h2 className="font-display text-5xl leading-tight">{image.title}</h2>
           <p className="mt-2 font-semibold text-vermilion">
-            {image.medium}, {image.year}
+            {[image.medium, image.year].filter(Boolean).join(", ")}
+            {image.client && <span className="block">Made for {image.client}</span>}
           </p>
           <p className="mt-5 text-lg leading-relaxed">{image.description}</p>
           <button onClick={() => dialog.current?.close()} className="mt-8 rounded-full bg-tan px-6 py-3 text-lg font-semibold text-pitch transition-colors hover:bg-vermilion">

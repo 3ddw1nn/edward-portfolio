@@ -4,8 +4,7 @@ import { CopyEmail } from "@/components/shared/CopyEmail";
 
 const links = [
   { label: "Apps", href: "/portfolio/applications", hover: "hover:text-mustard", arrow: "text-mustard" },
-  { label: "Illustration", href: "/portfolio/illustrations", hover: "hover:text-vermilion", arrow: "text-vermilion" },
-  { label: "Architecture", href: "/portfolio/architecture", hover: "hover:text-periwinkle", arrow: "text-periwinkle" },
+  { label: "Gallery", href: "/portfolio/gallery", hover: "hover:text-vermilion", arrow: "text-vermilion" },
   { label: "Blog", href: "/blog", hover: "hover:text-verdigris", arrow: "text-verdigris" },
 ];
 const profiles = [

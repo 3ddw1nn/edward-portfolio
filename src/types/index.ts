@@ -23,19 +23,11 @@ export type Illustration = {
   title: string;
   description: string;
   medium: string;
-  year: string;
+  year?: string;
+  /** Who it was made for, if it was a job. */
+  client?: string;
   src: string;
   aspectRatio: number;
-};
-
-export type ArchProject = {
-  id: number;
-  title: string;
-  description: string;
-  location: string;
-  year: string;
-  style: string;
-  src: string;
 };
 
 export type WorkExperience = {

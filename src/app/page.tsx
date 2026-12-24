@@ -11,16 +11,15 @@ const column = "px-6 md:pl-[17vw] md:pr-[12vw]";
 
 const work: Row[] = [
   { title: "Engineering", text: "Web and mobile products, built end to end.", href: "/portfolio/applications", band: "bg-mustard" },
-  { title: "Illustration", text: "Digital painting, ink, vector and concept art.", href: "/portfolio/illustrations", band: "bg-vermilion" },
-  { title: "Architecture", text: "Residential concepts, from sketch to drawing set.", href: "/portfolio/architecture", band: "bg-periwinkle" },
+  { title: "Gallery", text: "Painting, ink, sculpture and architectural renderings, hung in a 3D room.", href: "/portfolio/gallery", band: "bg-vermilion" },
   { title: "Writing", text: "Notes on the overlap between code and craft.", href: "/blog", band: "bg-verdigris" },
 ];
 
 const history = [
   ["Now", "Founder and CTO, CardDojo", "Trading card marketplace", "https://carddojo.app"],
   ["2025", "Knoxlabs VR Partner Portal", "Orders, logistics and support for headset partners", "https://dashboard.knoxlabs.com/"],
-  ["2022", "Residential design", "Ten house concepts across the US", "/portfolio/architecture"],
-  ["2019", "Illustration and sculpture", "Trained at Pratt Institute and California College of the Arts", "/portfolio/illustrations"],
+  ["2019", "Illustration and sculpture", "Trained at Pratt Institute and California College of the Arts", "/portfolio/gallery"],
+  ["Earlier", "Architectural rendering", "Houses and clubhouses for J Bullock & Associates", "/portfolio/gallery#architecture"],
 ];
 
 const apps: Row[] = projects.slice(0, 6).map((p, i) => ({

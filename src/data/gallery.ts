@@ -35,6 +35,12 @@ export const illustrations: Illustration[] = [
   { id: 32, title: "Alice Glass", description: "Portrait illustration inspired by Alice Glass, with a distinctive style blending fashion and alternative aesthetics.", medium: "Digital Portrait", year: "2020", src: "/art/AliceGlass.webp", aspectRatio: 1.379 },
   { id: 33, title: "Akira Ink", description: "Ink-style illustration inspired by the iconic anime film Akira, focusing on line work and composition.", medium: "Digital Ink Drawing", year: "2021", src: "/art/AkiraInk.webp", aspectRatio: 1.333 },
   { id: 34, title: "Akira", description: "Full-color illustration inspired by the groundbreaking anime film Akira, capturing its distinctive visual style.", medium: "Digital Painting", year: "2021", src: "/art/Akira.webp", aspectRatio: 1.333 },
+  { id: 35, title: "Desert House", description: "A single-story desert home, rendered with its garden of agave and cactus.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/2.webp", aspectRatio: 0.601 },
+  { id: 36, title: "Garden Pavilion", description: "The back of a house at sunset, looking across the covered patio and fire pit.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/4.webp", aspectRatio: 0.733 },
+  { id: 37, title: "House at Dusk", description: "A two-story modern home, lit from inside after sunset.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/5.webp", aspectRatio: 0.73 },
+  { id: 38, title: "Stone Villa", description: "The finished rendering, with the passes it was built from down the side.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/3.webp", aspectRatio: 0.601 },
+  { id: 39, title: "Building a Rendering", description: "A house partway through, next to its ambient occlusion, material, diffuse and shading passes.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/8.webp", aspectRatio: 0.601 },
+  { id: 40, title: "Clubhouse", description: "A clubhouse finished to look like a watercolor.", medium: "Architectural rendering", client: "J Bullock & Associates", src: "/arch/10.webp", aspectRatio: 0.601 },
 ];
 
 const pieces = (...ids: number[]) => ids.map((id) => illustrations.find((i) => i.id === id)!);
@@ -47,4 +53,5 @@ export const collections: { title: string; items: Illustration[] }[] = [
   { title: "Print & Product", items: pieces(9, 2, 8, 5, 26) },
   { title: "Characters", items: pieces(1, 20, 19, 18, 25, 4, 30, 29) },
   { title: "Sculpture", items: pieces(13, 12, 11) },
+  { title: "Architecture", items: pieces(35, 36, 37, 38, 39, 40) },
 ];

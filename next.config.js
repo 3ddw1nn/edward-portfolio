@@ -21,6 +21,12 @@ const nextConfig = {
     });
     return config;
   },
+  async redirects() {
+    return [
+      { source: "/portfolio/illustrations", destination: "/portfolio/gallery", permanent: true },
+      { source: "/portfolio/architecture", destination: "/portfolio/gallery#architecture", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

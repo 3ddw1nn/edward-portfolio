@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.edwardleedev.com"),
   title: "Edward Lee — Software Engineer · Artist · Architect",
   description:
-    "Portfolio of Edward Lee — founder and CTO of CardDojo, full-stack engineer, digital artist, and architectural designer. Past work includes Knoxlabs and Muffin Technologies.",
+    "Portfolio of Edward Lee — founder and CTO of CardDojo, full-stack engineer, and artist. Past work includes Knoxlabs and Muffin Technologies.",
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
     shortcut: "/favicon.ico",
