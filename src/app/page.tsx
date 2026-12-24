@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <Hero />
 
-      <section id="about" className="relative overflow-x-clip pb-28 pt-28 md:pb-48 md:pt-48">
+      <section id="about" className="relative overflow-x-clip pb-8 pt-28 md:pb-24 md:pt-48">
         <div className={`relative ${column}`}>
           <h2 className="label mb-8">About me</h2>
           <RevealText
@@ -43,14 +43,17 @@ export default function Home() {
             accent="text-vermilion"
             underColor="bg-vermilion"
           />
-          <h2 className="label mb-8 mt-32 md:mt-52">What I do</h2>
         </div>
+      </section>
+
+      <section id="work" className="relative overflow-x-clip pb-28 pt-24 md:pb-48 md:pt-28">
+        <h2 className={`${column} label mb-8`}>What I do</h2>
         <div className="relative">
           <Rows rows={work} />
         </div>
       </section>
 
-      <section id="work">
+      <section>
         <div className="overflow-x-clip pt-28 md:pt-48">
           <div className={column}>
             <h2 className="label mb-8">Experience</h2>
