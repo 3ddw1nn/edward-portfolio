@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { mockupsByProjectId } from "@/components/portfolio/mockups";
 
 const categoryLabel: Record<string, string> = {
   mobile: "Mobile app",
@@ -129,31 +128,17 @@ export default function ApplicationsPage() {
                   )}
                 </div>
 
-                {/* Image / mockup */}
+                {/* Screenshot */}
                 <div className="order-1 lg:order-2">
                   <div className="relative aspect-[4/3] border border-white/10 rounded-lg overflow-hidden group bg-zinc-900">
-                    {project.screenshotUrl ? (
+                    {project.screenshotUrl && (
                       <Image
                         src={project.screenshotUrl}
-                        alt={project.title}
+                        alt={`${project.title} screenshot`}
                         fill
-                        className={`object-cover group-hover:scale-105 transition-transform duration-700 ${
-                          project.title === "Knoxlabs VR Partner Portal" ||
-                          project.title === "Content Farmer"
-                            ? "object-left-top"
-                            : "object-top"
-                        }`}
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
-                    ) : project.mockupId && mockupsByProjectId[project.mockupId] ? (
-                      (() => {
-                        const Mockup = mockupsByProjectId[project.mockupId];
-                        return (
-                          <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-700">
-                            <Mockup />
-                          </div>
-                        );
-                      })()
-                    ) : null}
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
                   </div>
                 </div>

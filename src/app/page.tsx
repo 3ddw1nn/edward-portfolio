@@ -105,7 +105,7 @@ function FeaturedWorkSection() {
             className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[480px] bg-zinc-900 overflow-hidden order-1 lg:order-2"
           >
             <Image
-              src="/images/muffin-screenshot3.png"
+              src="/images/projects/muffin.webp"
               alt="Muffin App"
               fill
               className="object-contain object-center"
