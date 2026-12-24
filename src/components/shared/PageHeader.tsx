@@ -1,13 +1,12 @@
-/* Full-bleed title card: a still from the homepage's 3D scenes with the page name on it. */
-export function PageHeader({ title, scene, tag, children }: { title: string; scene: string; tag: string; children: React.ReactNode }) {
+import { Scene, type SceneName } from "@/components/sections/Scene";
+
+/** Centered headline over a dark 3D clip, same as the homepage opening. */
+export function PageHeader({ title, scene, color, children }: { title: string; scene: SceneName; color: string; children: React.ReactNode }) {
   return (
-    <header className="relative flex h-[78svh] min-h-[30rem] items-end overflow-hidden bg-pitch">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/scenes/${scene}.webp`} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[72%_40%] md:object-center" />
-      <div className="relative w-full px-4 pb-10 md:px-10 md:pb-14">
-        <h1 className={`${tag} w-fit -skew-x-6 px-4 pb-2 pt-1 font-display text-[clamp(2.6rem,9.5vw,9rem)] leading-[1.08]`}>{title}</h1>
-        <p className="mt-3 w-fit max-w-[36rem] -skew-x-6 bg-pitch px-5 py-4 text-lg leading-relaxed text-bone">{children}</p>
-      </div>
+    <header className="relative flex h-[82svh] min-h-[32rem] flex-col items-center justify-center px-6 text-center">
+      <Scene name={scene} className="opacity-80 [mask-image:linear-gradient(#000_65%,transparent)]" />
+      <h1 className={`headline relative text-[min(11.6vw,14rem)] ${color}`}>{title}</h1>
+      <p className="relative mt-8 max-w-[34rem] text-pretty text-lg font-medium leading-relaxed [text-shadow:0_0_14px_#0d0d0d,0_0_5px_#0d0d0d] md:text-xl">{children}</p>
     </header>
   );
 }

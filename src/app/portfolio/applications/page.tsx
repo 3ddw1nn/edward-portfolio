@@ -12,9 +12,9 @@ const large = others.slice(0, 4);
 const small = others.slice(4);
 
 const titleSize: Record<Size, string> = {
-  lead: "text-4xl md:text-6xl",
-  large: "text-2xl md:text-4xl",
-  small: "text-xl",
+  lead: "text-5xl md:text-7xl",
+  large: "text-3xl md:text-5xl",
+  small: "text-3xl",
 };
 
 const imageSizes: Record<Size, string> = {
@@ -39,7 +39,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
     />
   );
   const frame =
-    "group relative block aspect-[4/3] overflow-hidden border-[5px] border-pitch bg-pitch";
+    "group relative block aspect-[4/3] overflow-hidden bg-pitch ring-1 ring-inset ring-tan/25";
 
   return (
     <article className={isLead ? "grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-start" : ""}>
@@ -56,7 +56,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 
       <div className={isLead ? "lg:col-span-4 lg:pt-4" : "mt-6"}>
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className={`font-display leading-tight text-balance ${titleSize[size]}`}>
+          <h2 className={`font-display leading-none tracking-[-0.02em] text-balance ${titleSize[size]}`}>
             {title}
           </h2>
           <span className="shrink-0 tabular-nums">{year}</span>
@@ -70,7 +70,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex -skew-x-6 items-center gap-2 bg-pitch px-5 py-3 font-semibold text-bone transition-colors hover:bg-blood hover:text-white"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-tan px-5 py-3 font-semibold text-pitch transition-colors hover:bg-mustard"
           >
             {url.includes("github.com") ? "View code" : "Visit site"}
             <span className="sr-only"> for {title}</span>
@@ -78,7 +78,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
           </a>
         )}
 
-        <details className="group/details mt-6 border-t-2 border-pitch [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden motion-safe:[&::details-content]:[transition:height_300ms_ease-out,content-visibility_300ms_allow-discrete] [&[open]::details-content]:h-auto">
+        <details className="group/details mt-6 border-t border-tan/30 [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden motion-safe:[&::details-content]:[transition:height_300ms_ease-out,content-visibility_300ms_allow-discrete] [&[open]::details-content]:h-auto">
           <summary
             className="flex cursor-pointer list-none items-center justify-between py-4 font-semibold [&::-webkit-details-marker]:hidden"
           >
@@ -92,7 +92,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
           </summary>
           <div className="max-w-[70ch] space-y-5 pb-4 pt-1 leading-relaxed">
             <p>{longDescription}</p>
-            <ul className="list-disc space-y-1.5 pl-5 marker:text-blood">
+            <ul className="list-disc space-y-1.5 pl-5 marker:text-mustard">
               {features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
@@ -109,17 +109,17 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 
 export default function ApplicationsPage() {
   return (
-    <div className="bg-bone text-pitch">
-      <PageHeader title="Apps" scene="ship" tag="bg-sulfur text-pitch">
+    <div className="bg-pitch">
+      <PageHeader title="Apps" scene="engine" color="text-mustard">
         I learned to code before AI tools existed, which means I know what&apos;s happening under the hood. I can leverage
         AI to work faster, but I&apos;m not dependent on it.
       </PageHeader>
 
-      <div className="bg-sulfur px-4 py-20 md:px-10 md:py-28">
+      <div className="px-4 pt-16 md:px-14 md:pt-24">
         <Project project={lead} size="lead" />
       </div>
 
-      <div className="px-4 py-20 md:px-10 md:py-32">
+      <div className="px-4 py-24 md:px-14 md:py-36">
         <div className="grid items-start gap-x-12 gap-y-20 md:grid-cols-2 md:gap-y-28">
           {large.map((project) => (
             <Project key={project.id} project={project} size="large" />

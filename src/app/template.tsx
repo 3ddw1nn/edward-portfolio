@@ -9,11 +9,5 @@ export default function Template({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  return (
-    <>
-      {/* Slanted cut between pages, same as the one between shots in the hero */}
-      <div className="page-cut" aria-hidden />
-      {children}
-    </>
-  );
+  return children;
 }

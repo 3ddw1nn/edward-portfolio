@@ -3,20 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Github, Mail } from "lucide-react";
 
 const navLinks = [
+  { label: "About", href: "/#about" },
   { label: "Work", href: "/#work" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [section, setSection] = useState("");
 
   useEffect(() => {
     setMenuOpen(false);
+    setSection("");
+    // Highlight whichever homepage section crosses the middle of the screen
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(`/#${e.target.id}`)),
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    document.querySelectorAll("section[id]").forEach((s) => seen.observe(s));
+    return () => seen.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -26,53 +36,60 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", close);
   }, [menuOpen]);
 
-  const tab = "-skew-x-6 bg-pitch text-bone";
+  const isActive = (href: string) => (href.startsWith("/#") ? pathname === "/" && section === href : pathname.startsWith(href));
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between p-4 md:px-8 md:py-6">
-      <Link href="/" className={`${tab} pointer-events-auto relative z-10 px-4 py-2.5 font-display text-base transition-colors hover:bg-blood md:text-lg`}>
-        Edward Lee
-      </Link>
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between bg-gradient-to-b from-pitch to-transparent p-6 md:bg-none md:px-14 md:pt-12">
+        <Link
+          href="/"
+          aria-label="Edward Lee, home"
+          className="pointer-events-auto relative z-10 grid h-12 w-12 place-items-center rounded-full bg-tan pb-0.5 font-display text-xl tracking-[-0.06em] text-pitch transition-colors hover:bg-vermilion"
+        >
+          EL
+        </Link>
 
-      <nav aria-label="Main" className={`${tab} pointer-events-auto hidden md:flex`}>
-        {navLinks.map((link) => {
-          const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={isActive ? "page" : undefined}
-              className={`px-5 py-3 text-[0.9375rem] font-semibold transition-colors hover:bg-blood hover:text-white ${isActive ? "bg-bone text-pitch" : ""}`}
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
-
-      <button
-        className={`${tab} pointer-events-auto relative z-10 px-4 py-3 text-[0.9375rem] font-semibold md:hidden`}
-        onClick={() => setMenuOpen((v) => !v)}
-        aria-expanded={menuOpen}
-        aria-controls="mobile-menu"
-      >
-        {menuOpen ? "Close" : "Menu"}
-      </button>
-
-      {menuOpen && (
-        <nav id="mobile-menu" aria-label="Main" className="pointer-events-auto fixed inset-0 flex flex-col justify-center gap-3 bg-blood px-6 md:hidden">
+        <nav aria-label="Main" className="pointer-events-auto -mr-4 -mt-3 hidden flex-col items-end gap-1.5 rounded-xl bg-pitch/75 px-4 py-3 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`${tab} w-fit px-5 py-3 font-display text-4xl active:bg-bone active:text-pitch`}
+              aria-current={isActive(link.href) ? "true" : undefined}
+              className={`font-semibold uppercase transition-colors hover:text-vermilion ${isActive(link.href) ? "text-tan" : "text-tan/80"}`}
             >
               {link.label}
             </Link>
           ))}
         </nav>
-      )}
-    </header>
+
+        <button
+          className="pointer-events-auto relative z-10 rounded-full bg-pitch/80 px-4 py-3 font-semibold uppercase md:hidden"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
+
+        {menuOpen && (
+          <nav id="mobile-menu" aria-label="Main" className="pointer-events-auto fixed inset-0 flex flex-col justify-center gap-4 bg-pitch px-6 md:hidden">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className="headline w-fit text-6xl active:text-vermilion">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <div className="fixed bottom-10 left-11 z-40 hidden flex-col gap-7 rounded-full bg-pitch/75 px-3 py-4 lg:flex">
+        <a href="https://github.com/3ddw1nn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-vermilion">
+          <Github className="h-5 w-5" />
+        </a>
+        <a href="mailto:ehleedev@gmail.com" aria-label="Email" className="transition-colors hover:text-vermilion">
+          <Mail className="h-5 w-5" />
+        </a>
+      </div>
+    </>
   );
 }

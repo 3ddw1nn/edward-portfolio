@@ -19,10 +19,10 @@ export function CopyEmail() {
 
   return (
     <>
-      <a href={`mailto:${EMAIL}`} className="block w-fit font-display text-[clamp(1.45rem,7.1vw,8rem)] leading-tight transition-colors hover:text-pitch">
+      <a href={`mailto:${EMAIL}`} className="block w-fit text-xl font-semibold underline-offset-4 hover:underline">
         {EMAIL}
       </a>
-      <button onClick={copy} className="mt-8 -skew-x-6 bg-pitch px-7 py-4 text-lg font-semibold text-bone transition-colors hover:bg-bone hover:text-pitch">
+      <button onClick={copy} className="mt-4 rounded-full bg-tan px-6 py-3 font-semibold text-pitch transition-colors hover:bg-vermilion">
         <span aria-live="polite">{status}</span>
       </button>
     </>

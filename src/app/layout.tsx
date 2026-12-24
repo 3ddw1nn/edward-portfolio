@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Dela_Gothic_One } from "next/font/google";
+import { Inter, Gloock } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
+import { Cursor } from "@/components/layout/Cursor";
 import { Footer } from "@/components/layout/Footer";
 import { PostHogProvider } from "@/components/PostHogProvider";
 
@@ -11,7 +12,7 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
-const dela = Dela_Gothic_One({
+const gloock = Gloock({
   variable: "--font-display",
   subsets: ["latin"],
   weight: "400",
@@ -31,12 +32,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} ${dela.variable}`}>
+    <html lang="en" className={`scroll-smooth ${inter.variable} ${gloock.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `history.scrollRestoration = "manual"; window.scrollTo(0, 0);` }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-pitch font-sans text-bone antialiased" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col bg-pitch font-sans text-tan antialiased" suppressHydrationWarning>
         <PostHogProvider>
+          <Cursor />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

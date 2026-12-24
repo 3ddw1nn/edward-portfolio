@@ -134,13 +134,13 @@ export function BlogPageContent({
   const hasQuery = query.trim().length > 0;
 
   return (
-    <div className="min-h-screen bg-pitch text-bone">
-      <PageHeader title="Blog" scene="swordsman" tag="bg-bone text-pitch">
+    <div className="min-h-screen bg-pitch text-tan">
+      <PageHeader title="Blog" scene="helmet" color="text-verdigris">
         Notes on engineering, design systems, mobile development, and the overlap between code and craft.
       </PageHeader>
 
       {/* Search bar */}
-      <div hidden={allPosts.length === 0} className="px-4 pt-12 md:px-10 md:pt-16">
+      <div hidden={allPosts.length === 0} className="px-4 pt-12 md:px-14 md:pt-16">
         <form
           onSubmit={handleSubmit}
           role="search"
@@ -148,7 +148,7 @@ export function BlogPageContent({
         >
           <div className="relative flex-1 sm:max-w-md">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bone/70"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tan/70"
               aria-hidden
             />
             <input
@@ -157,14 +157,14 @@ export function BlogPageContent({
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Search by title or tag…"
               aria-label="Search posts"
-              className="w-full border-2 border-bone bg-transparent py-3 pl-10 pr-9 text-base text-bone placeholder:text-bone/65 focus:border-sulfur"
+              className="w-full border-2 border-tan bg-transparent py-3 pl-10 pr-9 text-base text-tan placeholder:text-tan/65 focus:border-verdigris"
             />
             {draft && (
               <button
                 type="button"
                 onClick={handleClearInput}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-bone transition hover:text-sulfur"
+                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-tan transition hover:text-verdigris"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
               </button>
@@ -180,7 +180,7 @@ export function BlogPageContent({
                   if (isSortKey(e.target.value)) handleSortChange(e.target.value);
                 }}
                 aria-label="Sort posts"
-                className="appearance-none border-2 border-bone bg-pitch py-3 pl-4 pr-10 text-base font-semibold text-bone focus:border-sulfur"
+                className="appearance-none border-2 border-tan bg-pitch py-3 pl-4 pr-10 text-base font-semibold text-tan focus:border-verdigris"
                 style={{ colorScheme: "dark" }}
               >
                 {SORT_OPTIONS.map((opt) => (
@@ -191,10 +191,10 @@ export function BlogPageContent({
               </select>
               <ChevronDown
                 aria-hidden
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bone"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-tan"
               />
             </label>
-            <p className="text-base text-bone/80">
+            <p className="text-base text-tan/80">
               {hasQuery
                 ? `${totalFiltered} match${totalFiltered === 1 ? "" : "es"} for “${query}”`
                 : `${totalFiltered} post${totalFiltered === 1 ? "" : "s"}`}
@@ -203,7 +203,7 @@ export function BlogPageContent({
               <button
                 type="button"
                 onClick={handleShowAll}
-                className="font-semibold text-sulfur underline underline-offset-4 hover:text-bone"
+                className="font-semibold text-verdigris underline underline-offset-4 hover:text-tan"
               >
                 Show all posts
               </button>
@@ -213,7 +213,7 @@ export function BlogPageContent({
       </div>
 
       {/* Posts list */}
-      <div id="posts-list" className="scroll-mt-20 px-4 pt-6 md:px-10">
+      <div id="posts-list" className="scroll-mt-20 px-4 pt-6 md:px-14">
         {pagePosts.length === 0 ? (
           <div className="py-24 text-center">
             <p className="text-lg">
@@ -223,7 +223,7 @@ export function BlogPageContent({
             <button
               type="button"
               onClick={handleShowAll}
-              className="mt-4 font-semibold text-sulfur underline underline-offset-4 hover:text-bone"
+              className="mt-4 font-semibold text-verdigris underline underline-offset-4 hover:text-tan"
             >
               Show all posts
             </button>
@@ -234,18 +234,18 @@ export function BlogPageContent({
             <div key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group -mx-4 grid items-center gap-6 border-b-2 border-bone/25 px-4 py-10 transition-colors duration-200 hover:bg-bone hover:text-pitch md:-mx-10 md:grid-cols-[16rem_1fr] md:gap-10 md:px-10"
+                className="group -mx-4 grid items-center gap-6 border-b-2 border-tan/25 px-4 py-10 transition-colors duration-200 hover:bg-verdigris hover:text-pitch md:-mx-14 md:grid-cols-[16rem_1fr] md:gap-10 md:px-14"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-blood max-md:empty:hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-tan/15 max-md:empty:hidden">
                   {post.coverImage && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={post.coverImage} alt="" loading="lazy" className="h-full w-full object-cover" />
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h2 className="max-w-[28ch] font-display text-2xl leading-snug md:text-4xl md:leading-tight">{post.title}</h2>
+                  <h2 className="max-w-[28ch] font-display text-3xl leading-none tracking-[-0.02em] md:text-5xl">{post.title}</h2>
                   <p className="mt-3 max-w-[65ch] text-lg leading-relaxed">{post.excerpt}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-bone/75 group-hover:text-pitch">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-tan/75 group-hover:text-pitch">
                     <span title={`Last updated ${formatPostDateTime(post.updatedAt)}`}>{formatPostDate(post.updatedAt)}</span>
                     <span>{post.readTime}</span>
                     <span className="inline-flex items-center gap-1.5">

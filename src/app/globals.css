@@ -38,8 +38,8 @@
   }
 
   html {
-    background-color: #0b0a0d;
-    scrollbar-color: #f1eadc #0b0a0d;
+    background-color: #0d0d0d;
+    scrollbar-color: #cbb892 #0d0d0d;
   }
 
   :focus-visible {
@@ -48,34 +48,85 @@
   }
 
   ::selection {
-    background: #f6b414;
-    color: #0b0a0d;
+    background: #e3a92b;
+    color: #0d0d0d;
   }
 }
 
-/* Slanted cut that clears the screen on every page change */
-.page-cut {
-  position: fixed;
-  inset: 0 -30vw;
-  z-index: 60;
-  pointer-events: none;
-  background: linear-gradient(to right, #c81b26 5vw, #0b0a0d 5vw);
-  transform: skewX(-12deg) translateX(130%);
-  animation: page-cut 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+/* Tight all-caps magazine headline */
+.headline {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
 }
 
-@keyframes page-cut {
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+/* Text that lights up as it scrolls into view. Browsers without scroll timelines just show it lit. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit {
+      view-timeline: --lit block;
+    }
+    .lit > span {
+      animation: light linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(12% + var(--i) * 30%) cover calc(18% + var(--i) * 30%);
+    }
+    .lit-row {
+      animation: light-row linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 38%;
+    }
+  }
+}
+
+@keyframes light {
   from {
-    transform: skewX(-12deg) translateX(0);
+    opacity: 0.16;
+  }
+}
+
+@keyframes light-row {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% 0);
+  }
+}
+
+/* Circle under the pointer that opens onto a second layer of text */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.reveal {
+  transition: --r 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-under {
+  clip-path: circle(var(--r) at var(--x, 50%) var(--y, 50%));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reveal:hover {
+    --r: 11rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-  }
-  .page-cut {
-    display: none;
   }
 }
 
@@ -92,7 +143,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: 1.75rem;
   font-weight: 400;
-  color: #f1eadc;
+  color: #cbb892;
   line-height: 1.25;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
@@ -102,7 +153,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
-  color: #f1eadc;
+  color: #cbb892;
   line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
@@ -113,15 +164,15 @@
 }
 
 .prose-blog a {
-  color: #f6b414;
+  color: #e3a92b;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(246,180,20,0.4);
+  text-decoration-color: rgba(227,169,43,0.4);
   transition: text-decoration-color 0.2s;
 }
 
 .prose-blog a:hover {
-  text-decoration-color: rgba(246,180,20,0.9);
+  text-decoration-color: rgba(227,169,43,0.9);
 }
 
 .prose-blog ul {
@@ -167,8 +218,8 @@
 
 .prose-blog code {
   font-size: 0.875em;
-  color: #f6b414;
-  background: rgba(246,180,20,0.1);
+  color: #e3a92b;
+  background: rgba(227,169,43,0.1);
   padding: 0.15em 0.4em;
   border-radius: 2px;
 }
@@ -181,7 +232,7 @@
 }
 
 .prose-blog blockquote {
-  border-left: 2px solid rgba(246,180,20,0.5);
+  border-left: 2px solid rgba(227,169,43,0.5);
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: rgba(255,255,255,0.75);

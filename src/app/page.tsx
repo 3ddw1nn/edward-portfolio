@@ -1,112 +1,136 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { Hero } from "@/components/sections/Hero";
-import { CopyEmail } from "@/components/shared/CopyEmail";
+import { Scene } from "@/components/sections/Scene";
+import { RevealText } from "@/components/shared/RevealText";
+import { Rows, type Row } from "@/components/shared/Rows";
 import { projects } from "@/data/projects";
 import { codeSkills, programSkills } from "@/data/skills";
 
-const [featured, ...rest] = projects;
-const selected = rest.slice(0, 4);
-// Two wide panels and two narrow ones, like a manga page.
-const panels = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
+const bands = ["bg-vermilion", "bg-mustard", "bg-verdigris", "bg-periwinkle", "bg-tan"];
+const column = "px-6 md:pl-[17vw] md:pr-[12vw]";
 
-const facts = [
-  ["Started", "Fine art and illustration, then self-taught architecture and code"],
-  ["Built", "Mobile apps, production dashboards, full-stack web products"],
-  ["Education", "Pratt Institute, California College of the Arts"],
-  ["Based in", "Los Angeles, CA"],
-  ["Now", "Open to full-time and contract engineering roles"],
+const work: Row[] = [
+  { title: "Engineering", text: "Web and mobile products, built end to end.", href: "/portfolio/applications", band: "bg-mustard" },
+  { title: "Illustration", text: "Digital painting, ink, vector and concept art.", href: "/portfolio/illustrations", band: "bg-vermilion" },
+  { title: "Architecture", text: "Residential concepts, from sketch to drawing set.", href: "/portfolio/architecture", band: "bg-periwinkle" },
+  { title: "Writing", text: "Notes on the overlap between code and craft.", href: "/blog", band: "bg-verdigris" },
 ];
+
+const history = [
+  ["Now", "Open to engineering roles", "Full-time and contract, Los Angeles"],
+  ["2026", "CardDojo", "Trading card marketplace"],
+  ["2025", "Knoxlabs VR Partner Portal", "Orders, logistics and support for headset partners"],
+  ["2022", "Residential design", "Ten house concepts across the US"],
+  ["2019", "Illustration and sculpture", "Trained at Pratt Institute and California College of the Arts"],
+];
+
+const [featured, ...rest] = projects;
+const apps: Row[] = rest.slice(0, 5).map((p, i) => ({
+  title: p.title.replace(" VR Partner Portal", ""),
+  text: p.description,
+  href: p.url ?? "/portfolio/applications",
+  band: bands[i],
+}));
 
 export default function Home() {
   return (
     <>
-      <Hero />
-
-      <section id="work" className="overflow-hidden bg-blood text-white">
-        <div className="grid items-center gap-10 px-6 py-20 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(3rem,7vw,7rem)] leading-none">{featured.title}</h2>
-            <p className="mt-8 max-w-[34rem] text-xl leading-relaxed">
-              A trading card marketplace where every graded slab carries a scannable price and ownership history. Scan a card
-              to see live market prices and recent sales. Built with Next.js, React Native, and NestJS.
-            </p>
-            {featured.url && (
-              <a href={featured.url} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex -skew-x-6 items-center gap-3 bg-pitch px-7 py-4 text-lg font-semibold transition-colors hover:bg-bone hover:text-pitch">
-                Visit CardDojo <ArrowRight className="h-5 w-5" aria-hidden />
-              </a>
-            )}
-          </div>
-          <div className="relative aspect-[4/3] -skew-x-3 overflow-hidden border-[6px] border-pitch bg-pitch lg:col-span-7 lg:-mr-20">
-            <Image src={featured.screenshotUrl!} alt="CardDojo marketplace homepage" fill sizes="(min-width: 1024px) 60vw, 100vw" className="skew-x-3 scale-[1.06] object-cover object-top" />
-          </div>
-        </div>
+      <section className="relative flex h-[100svh] min-h-[36rem] flex-col items-center justify-end pb-12 text-center md:pb-14">
+        <Scene name="helmet" className="[mask-image:linear-gradient(#000_80%,transparent)]" />
+        <p className="label relative mb-6">Edward Lee</p>
+        <h1 className="headline relative text-[min(16vw,9.5svh)] md:text-[min(8.4vw,17svh)]">
+          <span className="text-vermilion">Artist</span> <br className="md:hidden" />
+          turned <br />
+          <span className="text-periwinkle">architect</span> <br className="md:hidden" />
+          turned <br />
+          <span className="text-mustard">engineer</span>
+        </h1>
       </section>
 
-      <section aria-label="More apps" className="bg-pitch p-2 md:p-3">
-        <div className="grid gap-2 md:grid-cols-12 md:gap-3">
-          {selected.map((p, i) => (
-            <Link key={p.id} href="/portfolio/applications" className={`group relative block h-[62vw] overflow-hidden bg-bone md:h-[36vw] ${panels[i]}`}>
-              <Image src={p.screenshotUrl!} alt={`${p.title} screenshot`} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover object-left-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-105" />
-              <h3 className="absolute bottom-4 left-4 -skew-x-6 bg-pitch px-4 pb-1.5 pt-1 font-display text-2xl transition-colors group-hover:bg-blood md:text-4xl">{p.title}</h3>
-            </Link>
+      <section id="about" className="relative overflow-x-clip pt-28 md:pt-48">
+        <div className={column}>
+          <h2 className="label mb-8">About me</h2>
+          <RevealText
+            text="I'm a *self-taught* engineer with a background in fine art and architecture, building products that feel as good as they work."
+            under="I learned to draw, then to draft, then to code. I don't separate aesthetics from function."
+            accent="text-vermilion"
+            underColor="bg-vermilion"
+          />
+          <h2 className="label mb-8 mt-32 md:mt-52">What I do</h2>
+        </div>
+        <Rows rows={work} />
+      </section>
+
+      <section id="work">
+        <div className="relative mt-28 flex min-h-[100svh] items-center overflow-x-clip md:mt-48">
+          <Scene name="engine" className="[mask-image:linear-gradient(transparent,#000_20%,#000_75%,transparent)]" />
+          <div className={`${column} relative w-full`}>
+            <h2 className="label mb-8">Experience</h2>
+            <RevealText
+              text="I taught myself to code *from scratch,* then shipped a full mobile app, client websites, and the dashboard Knoxlabs still runs on."
+              under="I learned before AI made it easy, so I know what's happening under the hood."
+              accent="text-mustard"
+              underColor="bg-mustard"
+            />
+          </div>
+        </div>
+
+        <h2 className={`${column} label mb-8 mt-24`}>History</h2>
+        <ol className="border-b border-tan/20">
+          {history.map(([when, what, where]) => (
+            <li key={when} className={`${column} grid gap-1 border-t border-tan/20 py-8 md:grid-cols-[14rem_1fr] md:py-10`}>
+              <span className="font-display text-3xl md:text-4xl">{when}</span>
+              <div>
+                <p className="font-display text-3xl leading-tight md:text-4xl">{what}</p>
+                <p className="mt-2 text-lg text-tan/75">{where}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <Link href="/portfolio/applications" className="mt-2 flex items-center justify-between bg-sulfur px-6 py-8 font-display text-2xl text-pitch transition-colors hover:bg-bone md:mt-3 md:px-10 md:py-12 md:text-5xl">
-          All {projects.length} apps <ArrowRight className="h-8 w-8 md:h-14 md:w-14" aria-hidden />
-        </Link>
-      </section>
+        </ol>
 
-      <section id="about" className="bg-bone text-pitch">
-        <div className="px-6 py-24 md:px-10 md:py-36">
-          <h2 className="max-w-[20ch] font-display text-[clamp(2.1rem,5.4vw,5.5rem)] leading-[1.12]">
-            Artist, then architect, then engineer.
-          </h2>
-          <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-24">
-            <div className="max-w-[62ch] space-y-6 text-lg leading-relaxed md:text-xl md:leading-relaxed">
-              <p>I&apos;m Edward Lee, a self-taught engineer with a background in fine art and architectural design.</p>
-              <p>
-                I started in art, developing an eye for composition, proportion, and detail. From there I taught myself
-                architectural drafting and designed residential homes. Then, before AI made it easy, I taught myself to code
-                from scratch: built and published a full mobile application, shipped client websites, and engineered the
-                infrastructure dashboard that Knoxlabs still runs on today.
-              </p>
-              <p>I don&apos;t separate aesthetics from function. Every product I touch is designed to feel as good as it works.</p>
+        <div className="relative overflow-x-clip pb-28 pt-28 md:pb-48 md:pt-52">
+          <Scene name="dragon" className="[mask-image:linear-gradient(transparent,#000_25%,#000_75%,transparent)] max-md:opacity-50" />
+          <div className="relative">
+            <div className={column}>
+              <h2 className="label mb-8">Apps</h2>
+              <RevealText
+                text={`I've built ${projects.length} products, from *trading cards* to AI companions to VR logistics.`}
+                under="Any information. Three clicks. No exceptions."
+                accent="text-verdigris"
+                underColor="bg-verdigris"
+              />
             </div>
-            <dl className="border-t-4 border-pitch">
-              {facts.map(([label, value]) => (
-                <div key={label} className="grid gap-1 border-b-2 border-pitch py-5 sm:grid-cols-[9rem_1fr]">
-                  <dt className="font-bold">{label}</dt>
-                  <dd className="text-lg">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-24 md:mt-40">
+              <Rows rows={[...apps, { title: `All ${projects.length}`, text: "Every app, with details and links.", href: "/portfolio/applications", band: "bg-vermilion" }]} />
+            </div>
           </div>
-          <blockquote className="mt-20 w-fit -skew-x-6 bg-pitch px-6 py-6 text-bone md:mt-28 md:px-10 md:py-8">
-            <p className="font-display text-2xl leading-snug md:text-5xl md:leading-tight">Any information. Three clicks. No exceptions.</p>
-            <footer className="mt-3 text-lg">The three-click rule I design by</footer>
-          </blockquote>
+        </div>
+
+        <a href={featured.url} target="_blank" rel="noopener noreferrer" className="group relative mx-4 block md:ml-[10vw] md:mr-[12vw]">
+          <Image src={featured.screenshotUrl!} alt="CardDojo marketplace homepage" width={1600} height={1200} sizes="(min-width: 768px) 78vw, 92vw" className="h-auto w-full" />
+          <span className="absolute left-5 top-0 grid h-28 w-28 -translate-y-1/2 place-items-center rounded-full bg-vermilion text-center text-lg font-semibold leading-tight text-pitch transition-transform duration-300 ease-out group-hover:scale-125 md:left-[10vw] md:h-36 md:w-36">
+            Visit
+            <br />
+            CardDojo
+          </span>
+        </a>
+
+        <div className={`${column} py-28 md:py-48`}>
+          <h2 className="label mb-10">Tools</h2>
+          <p className="max-w-[75ch] text-xl leading-relaxed md:text-2xl md:leading-relaxed">{codeSkills.map((s) => s.title).join(", ")}</p>
+          <p className="mt-8 max-w-[75ch] text-xl leading-relaxed text-tan/75 md:text-2xl md:leading-relaxed">{programSkills.map((s) => s.title).join(", ")}</p>
         </div>
       </section>
 
-      <section aria-label="Skills" className="bg-pitch px-6 py-24 md:px-10 md:py-32">
-        {[
-          ["I build with", codeSkills],
-          ["I draw and cut with", programSkills],
-        ].map(([title, skills]) => (
-          <div key={title as string} className="grid gap-4 py-8 lg:grid-cols-[18rem_1fr] lg:gap-14">
-            <h2 className="font-display text-2xl leading-tight text-sulfur md:text-3xl">{title as string}</h2>
-            <p className="max-w-[75ch] text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-              {(skills as typeof codeSkills).map((s) => s.title).join(", ")}
-            </p>
-          </div>
-        ))}
-      </section>
-
-      <section id="contact" className="bg-cobalt px-6 py-28 text-bone md:px-10 md:py-44">
-        <h2 className="mb-6 text-xl font-semibold md:text-2xl">Got something to build? Write to me.</h2>
-        <CopyEmail />
+      <section id="contact" className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 text-center">
+        <Scene name="tower" className="[mask-image:linear-gradient(transparent,#000_25%,#000_75%,transparent)]" />
+        <p className="headline relative text-[min(10.3vw,17svh)] [text-shadow:0_0_40px_#0d0d0d]">
+          Any information.
+          <br />
+          <span className="text-periwinkle">Three clicks.</span>
+          <br />
+          No exceptions.
+        </p>
+        <p className="relative mt-8 text-lg font-medium [text-shadow:0_0_12px_#0d0d0d,0_0_5px_#0d0d0d] md:text-xl">The rule I design by</p>
       </section>
     </>
   );

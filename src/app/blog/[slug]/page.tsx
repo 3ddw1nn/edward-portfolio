@@ -36,8 +36,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }));
 
   return (
-    <div className="min-h-screen bg-pitch text-bone">
-      <header className="bg-blood px-4 pb-14 pt-28 text-white md:px-10 md:pb-20 md:pt-36">
+    <div className="min-h-screen bg-pitch">
+      <header className="border-b border-tan/20 px-4 pb-14 pt-28 md:px-14 md:pb-20 md:pt-36">
         <div className="flex items-center justify-between gap-4">
           <Link href="/blog" className="inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline">
             <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -45,9 +45,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </Link>
           <BlogPostAdminToolbar slug={slug} />
         </div>
-        <h1 className="mt-10 max-w-[22ch] text-balance font-display text-[clamp(2.1rem,6vw,5.75rem)] leading-[1.1]">{post.title}</h1>
+        <h1 className="mt-10 max-w-[22ch] text-balance font-display text-[clamp(2.6rem,7.5vw,7.5rem)] leading-none tracking-[-0.03em]">{post.title}</h1>
         {post.excerpt && <p className="mt-6 max-w-[60ch] text-xl leading-relaxed">{post.excerpt}</p>}
-        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-1 text-lg">
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-1 text-lg text-verdigris">
           <span title={`Last updated ${formatPostDateTime(post.updatedAt)}`}>{formatPostDate(post.updatedAt)}</span>
           <span>{post.readTime}</span>
           <span>
