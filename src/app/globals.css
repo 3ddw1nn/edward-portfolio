@@ -80,6 +80,30 @@
       animation-timeline: --lit;
       animation-range: cover calc(12% + var(--i) * 30%) cover calc(18% + var(--i) * 30%);
     }
+    .from-left,
+    .from-right {
+      --from: min(-12vw, -3rem);
+      animation: from-side linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+    .from-right {
+      --from: max(12vw, 3rem);
+    }
+    /* Each line of the closing headline lands with its own circle */
+    .clicks {
+      view-timeline: --clicks block;
+    }
+    .click-circle,
+    .click-line {
+      animation: click-circle linear both;
+      animation-timeline: --clicks;
+      animation-range: contain calc(-18% + var(--i) * 30%) contain calc(14% + var(--i) * 30%);
+    }
+    .click-line {
+      animation-name: click-line;
+      animation-range: contain calc(-14% + var(--i) * 30%) contain calc(-2% + var(--i) * 30%);
+    }
     .lit-row {
       animation: light-row linear both;
       animation-timeline: view();
@@ -90,7 +114,65 @@
 
 @keyframes light {
   from {
-    opacity: 0.16;
+    opacity: 0.12;
+    transform: translateY(0.45em) rotate(4deg);
+  }
+}
+
+@keyframes click-circle {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes click-line {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes from-side {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+/* Letters rise from behind an invisible edge on page load */
+.letters {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letters > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letters > span {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .painting-in {
+    animation: painting-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(-20% -20% 100% -20%);
+    transform: translateY(100%) rotate(8deg);
+  }
+  to {
+    clip-path: inset(-20%);
+  }
+}
+
+@keyframes painting-in {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
   }
 }
 
@@ -100,6 +182,145 @@
   }
   to {
     clip-path: inset(-10% -5% -10% 0);
+  }
+}
+
+/* Title sequence: sticky shots of cut-paper collage */
+.shot {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.tape {
+  width: max-content;
+}
+
+/* Printed-dot shading rising from the bottom of a shot */
+.halftone {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #0d0d0d 28%, transparent 32%) 0 0 / 7px 7px;
+  mask-image: linear-gradient(transparent 35%, #000);
+  opacity: 0.2;
+}
+
+/* One of four clippings (--i) shows at a time, changing on hard cuts. Without motion the first one stays. */
+.swap {
+  visibility: hidden;
+}
+
+.swap[style*="--i:0"],
+.swap[style*="--i: 0"] {
+  visibility: visible;
+}
+
+.pop-color {
+  background: #e8502f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tape {
+    animation: tape 40s linear infinite;
+  }
+  .swap {
+    animation: swap 4s step-end infinite;
+    animation-delay: calc((var(--i) - 4) * 1s);
+  }
+  .jitter {
+    animation: jitter 1s step-end infinite;
+  }
+  .drift {
+    animation: drift 7s ease-in-out infinite alternate;
+  }
+  .pop-color {
+    animation: pop-color 4s step-end infinite;
+    animation-delay: calc(var(--i) * -1s);
+  }
+  .reach-left,
+  .reach-right {
+    --away: -7vw;
+    animation: reach 2.6s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate;
+  }
+  .reach-right {
+    --away: 7vw;
+  }
+  @supports (animation-timeline: view()) {
+    .shot {
+      animation: cut linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes tape {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes swap {
+  from {
+    visibility: visible;
+  }
+  25%,
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Stop-motion wobble, like paper being nudged between frames */
+@keyframes jitter {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  33% {
+    transform: rotate(0.8deg) translateX(0.4%);
+  }
+  66% {
+    transform: rotate(-0.2deg) translateY(0.5%);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14) translateY(-2%);
+  }
+}
+
+@keyframes pop-color {
+  from {
+    background: #e8502f;
+  }
+  25% {
+    background: #e3a92b;
+  }
+  50% {
+    background: #4aa892;
+  }
+  75% {
+    background: #8496f2;
+  }
+}
+
+@keyframes reach {
+  from {
+    transform: translateX(var(--away));
+  }
+}
+
+/* Five bars rising at different heights, level once the shot fills the screen */
+@keyframes cut {
+  from {
+    clip-path: polygon(0 55%, 20% 55%, 20% 10%, 40% 10%, 40% 75%, 60% 75%, 60% 30%, 80% 30%, 80% 90%, 100% 90%, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 20% 0, 20% 0, 40% 0, 40% 0, 60% 0, 60% 0, 80% 0, 80% 0, 100% 0, 100% 100%, 0 100%);
   }
 }
 

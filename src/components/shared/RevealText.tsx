@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 /** Large statement. Words light up on scroll; the pointer opens a circle onto a second line. Wrap accents in *stars*. */
 export function RevealText({ text, under, accent, underColor }: { text: string; under: string; accent: string; underColor: string }) {
   const words = text.split(" ");
@@ -23,9 +25,11 @@ export function RevealText({ text, under, accent, underColor }: { text: string; 
           const color = on ? accent : "";
           if (/\*[.,]?$/.test(word)) on = false;
           return (
-            <span key={i} className={color} style={{ "--i": i / words.length } as React.CSSProperties}>
-              {word.replaceAll("*", "")}{" "}
-            </span>
+            <Fragment key={i}>
+              <span className={`inline-block ${color}`} style={{ "--i": i / words.length } as React.CSSProperties}>
+                {word.replaceAll("*", "")}
+              </span>{" "}
+            </Fragment>
           );
         })}
       </p>

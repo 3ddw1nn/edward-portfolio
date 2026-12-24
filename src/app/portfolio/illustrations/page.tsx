@@ -19,7 +19,7 @@ export default function IllustrationsPage() {
 
   return (
     <div className="bg-pitch">
-      <PageHeader title="Illustration" scene="dragon" color="text-vermilion">
+      <PageHeader title="Illustration" color="text-vermilion">
         {illustrations.length} pieces spanning digital painting, concept art, vector design, and sculpture, 2019 to 2022.
       </PageHeader>
 

@@ -135,7 +135,7 @@ export function BlogPageContent({
 
   return (
     <div className="min-h-screen bg-pitch text-tan">
-      <PageHeader title="Blog" scene="helmet" color="text-verdigris">
+      <PageHeader title="Blog" scene="machine" color="text-verdigris">
         Notes on engineering, design systems, mobile development, and the overlap between code and craft.
       </PageHeader>
 

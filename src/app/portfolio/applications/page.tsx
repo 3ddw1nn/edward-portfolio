@@ -46,7 +46,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
       <div className={isLead ? "lg:col-span-8" : ""}>
         {url ? (
           // The text link below is the accessible one; this just makes the image clickable.
-          <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden className={frame}>
+          <a href={url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden data-cursor="Visit" className={frame}>
             {screenshot}
           </a>
         ) : (
@@ -110,7 +110,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 export default function ApplicationsPage() {
   return (
     <div className="bg-pitch">
-      <PageHeader title="Apps" scene="engine" color="text-mustard">
+      <PageHeader title="Apps" scene="machine" color="text-mustard">
         I learned to code before AI tools existed, which means I know what&apos;s happening under the hood. I can leverage
         AI to work faster, but I&apos;m not dependent on it.
       </PageHeader>
