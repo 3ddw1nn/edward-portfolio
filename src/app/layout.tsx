@@ -19,6 +19,7 @@ const gloock = Gloock({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.edwardleedev.com"),
   title: "Edward Lee — Software Engineer · Artist · Architect",
   description:
     "Portfolio of Edward Lee — full-stack engineer, digital artist, and architectural designer. Past work includes Knoxlabs and Muffin Technologies.",

@@ -9,6 +9,7 @@ export const runtime = "edge";
 export const metadata = {
   title: "Blog — Edward Lee",
   description: "Writing on engineering, design, and the overlap between code and craft.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage({

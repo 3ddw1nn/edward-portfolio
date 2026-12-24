@@ -20,7 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPostBySlug(slug).catch(() => null);
   if (!post) return { title: "Post not found" };
-  return { title: `${post.title} — Edward Lee`, description: post.excerpt };
+  const url = `/blog/${slug}`;
+  const images = post.coverImage ? [post.coverImage] : undefined;
+  return {
+    title: `${post.title} — Edward Lee`,
+    description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: { type: "article", title: post.title, description: post.excerpt, url, images, modifiedTime: post.updatedAt },
+    twitter: { card: images ? "summary_large_image" : "summary" },
+  };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +45,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="min-h-screen bg-pitch">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.date,
+            dateModified: post.updatedAt,
+            image: post.coverImage && new URL(post.coverImage, "https://www.edwardleedev.com").href,
+            author: { "@type": "Person", name: "Edward Lee", url: "https://www.edwardleedev.com" },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <header className="border-b border-tan/20 px-4 pb-14 pt-28 md:px-14 md:pb-20 md:pt-36">
         <div className="flex items-center justify-between gap-4">
           <Link href="/blog" className="inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline">

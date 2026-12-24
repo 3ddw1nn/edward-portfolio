@@ -234,7 +234,7 @@ export function BlogPageContent({
                 href={`/blog/${post.slug}`}
                 className="group -mx-4 grid items-center gap-6 border-b-2 border-tan/25 px-4 py-10 transition-colors duration-200 hover:bg-vermilion hover:text-pitch md:-mx-14 md:grid-cols-[16rem_1fr] md:gap-10 md:px-14"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-tan/15 max-md:empty:hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-tan/15 empty:bg-vermilion max-md:empty:hidden">
                   {post.coverImage && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={post.coverImage} alt="" loading="lazy" className="h-full w-full object-cover" />
