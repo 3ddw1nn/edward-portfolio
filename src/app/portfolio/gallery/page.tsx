@@ -72,7 +72,7 @@ export default function GalleryPage() {
                     <li key={item.id} className="max-w-full" style={{ flex: `${1 / item.aspectRatio} 1 calc(var(--h) / ${item.aspectRatio})` }}>
                       <button
                         onClick={() => setSelected(item)}
-                        className="group block w-full text-left transition-opacity duration-300 md:group-hover/room:opacity-40 md:hover:!opacity-100 md:focus-visible:!opacity-100"
+                        className="group block w-full text-left transition-opacity duration-300 md:group-has-[button:hover]/room:opacity-40 md:hover:!opacity-100 md:focus-visible:!opacity-100"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={thumb(item.src)} alt="" loading="lazy" style={{ aspectRatio: 1 / item.aspectRatio }} className="w-full bg-tan/10 object-cover" />
