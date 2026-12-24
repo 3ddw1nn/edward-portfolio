@@ -102,13 +102,13 @@ function FeaturedWorkSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[480px] bg-zinc-900 overflow-hidden order-1 lg:order-2"
+            className="relative aspect-[4/3] bg-zinc-900 overflow-hidden order-1 lg:order-2"
           >
             <Image
-              src="/images/projects/muffin.webp"
-              alt="Muffin App"
+              src="/images/projects/carddojo.webp"
+              alt="CardDojo screenshot"
               fill
-              className="object-contain object-center"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/40 to-transparent lg:from-transparent lg:to-[#0a0a0a]/20" />
           </motion.div>
@@ -122,15 +122,15 @@ function FeaturedWorkSection() {
             className="flex flex-col justify-center p-8 md:p-12 border-t lg:border-t-0 lg:border-r border-white/10 order-2 lg:order-1"
           >
             <h2 className="font-brutal font-semibold text-4xl md:text-5xl mt-2 text-white tracking-tight mb-6">
-              Muffin App
+              CardDojo
             </h2>
             <p className="font-sans text-white/65 leading-relaxed mb-8 max-w-md">
-              A food discovery app for LA & OC that recommends meals based on your taste
-              preferences — not star ratings. Built with React Native, NestJS, and OpenAI
-              across 800+ flavor profiles.
+              A trading card marketplace where every graded slab carries a scannable price
+              and ownership history. Scan a card to see live market prices and recent sales.
+              Built with Next.js, React Native, and NestJS.
             </p>
             <div className="flex flex-wrap gap-2 mb-10">
-              {["React Native", "NestJS", "PostgreSQL", "OpenAI", "Elasticsearch"].map((t) => (
+              {["Next.js", "React Native", "NestJS", "PostgreSQL", "Stripe"].map((t) => (
                 <span
                   key={t}
                   className="font-brutal text-[10px] tracking-[0.1em] uppercase text-white/45 border border-white/15 rounded-sm px-2.5 py-1"
