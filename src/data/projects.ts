@@ -44,6 +44,74 @@ export const projects: AppProject[] = [
     badgeLabels: ["AI platform"],
   },
   {
+    id: 10,
+    title: "Bloom Studios",
+    year: "2026",
+    description:
+      "Full-stack SaaS for a real art studio business — booking, credits, parent portal, and staff/admin operations in one platform.",
+    longDescription:
+      "Bloom Studios runs the public booking site, a parent portal (bookings, attendance, class credits, invoices), an admin portal (rosters, staff, offers, broadcast email), and in-studio staff/inventory kiosks for a small-group art class business. It's production infrastructure, not a template — live Stripe checkout and webhooks, Supabase auth and Postgres, a credits-based booking system that never expires, transactional email, and QR-based kiosk check-in.",
+    technologies: ["Next.js", "React", "TypeScript", "NestJS", "Prisma", "Supabase", "Stripe", "Tailwind CSS", "Resend"],
+    features: [
+      "Class Credits system — buy a pack, book at your own pace, credits never expire",
+      "Full parent portal: bookings, attendance, purchases, invoices, family management",
+      "Admin portal for class/session/roster management, staff, and offers",
+      "Staff and inventory kiosk mode with QR-based check-in",
+      "Stripe checkout + webhook-driven credit issuance and a full transactional email suite",
+    ],
+    url: "https://bloom-studios-psi.vercel.app",
+    screenshotUrl: "/images/projects/bloom.webp",
+    category: "web",
+  },
+  {
+    id: 6,
+    title: "Momo",
+    year: "2026",
+    description:
+      "A voice-first AI companion that listens, remembers, and follows you from the web to a mobile app to a future physical doll.",
+    longDescription:
+      "Momo is a real-time voice conversation partner built on OpenAI's Realtime API for streaming speech-to-text, response, and text-to-speech. Every client — the web app, the Expo mobile app, and a planned ESP32-based physical companion — shares one backend and one Postgres database, so a user's memories and companion persist no matter which device they're talking to it from.",
+    technologies: ["Next.js", "React", "TypeScript", "NestJS", "Expo", "Prisma", "Supabase", "OpenAI Realtime API", "Three.js"],
+    features: [
+      "Real-time voice conversations via OpenAI's Realtime API (streaming STT to LLM to TTS)",
+      "Persistent memory that builds on every past conversation",
+      "Cross-platform continuity — web, mobile, and a planned physical doll share one account and memory",
+      "Interactive 3D model viewer on the landing hero (drag-to-rotate doll model)",
+      "Device pairing and emulator system for the hardware companion, plus an admin usage dashboard",
+    ],
+    screenshotUrl: "/images/projects/momo.webp",
+    category: "ai",
+  },
+  {
+    id: 4,
+    title: "Knoxlabs VR Partner Portal",
+    year: "2025-2026",
+    description:
+      "A partner-facing portal for managing VR headset orders, logistics, and support workflows.",
+    longDescription:
+      "The Knoxlabs VR Partner Portal is a full-stack internal platform built for enterprise and education partners purchasing VR hardware at scale. It centralizes order tracking, account operations, and fulfillment workflows so teams can manage partner requests in one place with clear status visibility.",
+    technologies: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Supabase",
+      "React Query",
+      "Prisma",
+      "Shopify",
+      "GCP",
+    ],
+    features: [
+      "Partner account dashboard with role-based access",
+      "Order lifecycle tracking from request to fulfillment",
+      "Operational views for support and logistics teams",
+      "Status-driven workflows for partner requests",
+      "Centralized data model for orders, partners, and updates",
+    ],
+    url: "https://dashboard.knoxlabs.com/",
+    screenshotUrl: "/images/projects/knoxlabs.webp",
+    category: "web",
+  },
+  {
     id: 12,
     title: "ClosedAI",
     year: "2026",
@@ -84,26 +152,6 @@ export const projects: AppProject[] = [
     screenshotUrl: "/images/projects/trovr.webp",
     category: "web",
     badgeLabels: ["Browser extension"],
-  },
-  {
-    id: 10,
-    title: "Bloom Studios",
-    year: "2026",
-    description:
-      "Full-stack SaaS for a real art studio business — booking, credits, parent portal, and staff/admin operations in one platform.",
-    longDescription:
-      "Bloom Studios runs the public booking site, a parent portal (bookings, attendance, class credits, invoices), an admin portal (rosters, staff, offers, broadcast email), and in-studio staff/inventory kiosks for a small-group art class business. It's production infrastructure, not a template — live Stripe checkout and webhooks, Supabase auth and Postgres, a credits-based booking system that never expires, transactional email, and QR-based kiosk check-in.",
-    technologies: ["Next.js", "React", "TypeScript", "NestJS", "Prisma", "Supabase", "Stripe", "Tailwind CSS", "Resend"],
-    features: [
-      "Class Credits system — buy a pack, book at your own pace, credits never expire",
-      "Full parent portal: bookings, attendance, purchases, invoices, family management",
-      "Admin portal for class/session/roster management, staff, and offers",
-      "Staff and inventory kiosk mode with QR-based check-in",
-      "Stripe checkout + webhook-driven credit issuance and a full transactional email suite",
-    ],
-    url: "https://bloom-studios-psi.vercel.app",
-    screenshotUrl: "/images/projects/bloom.webp",
-    category: "web",
   },
   {
     id: 9,
@@ -164,54 +212,6 @@ export const projects: AppProject[] = [
     screenshotUrl: "/images/projects/contentdesk.webp",
     category: "web",
     badgeLabels: ["AI platform"],
-  },
-  {
-    id: 6,
-    title: "Momo",
-    year: "2026",
-    description:
-      "A voice-first AI companion that listens, remembers, and follows you from the web to a mobile app to a future physical doll.",
-    longDescription:
-      "Momo is a real-time voice conversation partner built on OpenAI's Realtime API for streaming speech-to-text, response, and text-to-speech. Every client — the web app, the Expo mobile app, and a planned ESP32-based physical companion — shares one backend and one Postgres database, so a user's memories and companion persist no matter which device they're talking to it from.",
-    technologies: ["Next.js", "React", "TypeScript", "NestJS", "Expo", "Prisma", "Supabase", "OpenAI Realtime API", "Three.js"],
-    features: [
-      "Real-time voice conversations via OpenAI's Realtime API (streaming STT to LLM to TTS)",
-      "Persistent memory that builds on every past conversation",
-      "Cross-platform continuity — web, mobile, and a planned physical doll share one account and memory",
-      "Interactive 3D model viewer on the landing hero (drag-to-rotate doll model)",
-      "Device pairing and emulator system for the hardware companion, plus an admin usage dashboard",
-    ],
-    screenshotUrl: "/images/projects/momo.webp",
-    category: "ai",
-  },
-  {
-    id: 4,
-    title: "Knoxlabs VR Partner Portal",
-    year: "2025-2026",
-    description:
-      "A partner-facing portal for managing VR headset orders, logistics, and support workflows.",
-    longDescription:
-      "The Knoxlabs VR Partner Portal is a full-stack internal platform built for enterprise and education partners purchasing VR hardware at scale. It centralizes order tracking, account operations, and fulfillment workflows so teams can manage partner requests in one place with clear status visibility.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "NestJS",
-      "Supabase",
-      "React Query",
-      "Prisma",
-      "Shopify",
-      "GCP",
-    ],
-    features: [
-      "Partner account dashboard with role-based access",
-      "Order lifecycle tracking from request to fulfillment",
-      "Operational views for support and logistics teams",
-      "Status-driven workflows for partner requests",
-      "Centralized data model for orders, partners, and updates",
-    ],
-    url: "https://dashboard.knoxlabs.com/",
-    screenshotUrl: "/images/projects/knoxlabs.webp",
-    category: "web",
   },
   {
     id: 5,
