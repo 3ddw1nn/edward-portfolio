@@ -32,17 +32,9 @@ function Statue({ name, neck, offset, className }: { name: string; neck: [number
   );
 }
 
-const wall = [
-  ["hadrian", "pop-color", "50%"],
-  ["pearl", "", "50%"],
-  ["diana", "pop-color", "6%"],
-  ["medusa", "", "50%"],
-  ["paris", "pop-color max-lg:hidden", "12%"],
-];
-
 /**
- * Pop-art collage in three shots, built from Greek marbles and Renaissance paintings (all public domain).
- * Each shot sticks, then the next one cuts over it in rising bars.
+ * Pop-art collage in two shots, built from Greek marbles and Renaissance paintings (all public domain).
+ * The first shot sticks, then the second cuts over it in rising bars.
  */
 export function TitleSequence() {
   return (
@@ -73,7 +65,7 @@ export function TitleSequence() {
         <p className={label}>I build with</p>
       </div>
 
-      <div aria-hidden className="shot mb-[60svh] bg-mustard">
+      <div aria-hidden className="shot bg-mustard">
         <div className="absolute left-[38vw] top-1/2 h-[min(84svh,96vw)] w-[min(84svh,96vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-tan max-md:left-1/2" />
         <div className="halftone" />
         <Statue name="knidos" neck={[47, 4]} offset={0} className="left-[20vw] h-[min(70svh,128vw)] md:h-[min(70svh,64vw)] max-md:bottom-20 max-md:left-[9vw]" />
@@ -85,14 +77,6 @@ export function TitleSequence() {
             <span key={s.title}>{s.title}</span>
           ))}
         </p>
-      </div>
-
-      <div aria-hidden className="shot grid grid-cols-2 grid-rows-2 gap-1.5 bg-pitch lg:grid-cols-5 lg:grid-rows-1 lg:gap-3">
-        {wall.map(([name, color, x], i) => (
-          <div key={name} className={`relative overflow-hidden ${color}`} style={{ "--i": i / 2 } as React.CSSProperties}>
-            <Clip name={`wall-${name}`} className="drift absolute inset-0 h-full w-full object-cover" style={{ animationDelay: `${-i * 1.7}s`, objectPosition: x }} />
-          </div>
-        ))}
       </div>
       {/* Room for the last shot to stay pinned */}
       <div className="h-[60svh]" />

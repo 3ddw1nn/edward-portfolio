@@ -216,9 +216,6 @@
   visibility: visible;
 }
 
-.pop-color {
-  background: #e8502f;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .tape {
@@ -230,13 +227,6 @@
   }
   .jitter {
     animation: jitter 1s step-end infinite;
-  }
-  .drift {
-    animation: drift 7s ease-in-out infinite alternate;
-  }
-  .pop-color {
-    animation: pop-color 4s step-end infinite;
-    animation-delay: calc(var(--i) * -1s);
   }
   @supports (animation-timeline: view()) {
     .shot {
@@ -273,30 +263,6 @@
   }
   66% {
     transform: rotate(-0.2deg) translateY(0.5%);
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: scale(1.02);
-  }
-  to {
-    transform: scale(1.14) translateY(-2%);
-  }
-}
-
-@keyframes pop-color {
-  from {
-    background: #e8502f;
-  }
-  25% {
-    background: #e3a92b;
-  }
-  50% {
-    background: #4aa892;
-  }
-  75% {
-    background: #8496f2;
   }
 }
 
