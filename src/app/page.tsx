@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
@@ -5,6 +6,8 @@ import { TitleSequence } from "@/components/sections/TitleSequence";
 import { RevealText } from "@/components/shared/RevealText";
 import { Rows, type Row } from "@/components/shared/Rows";
 import { projects } from "@/data/projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const bands = ["bg-vermilion", "bg-mustard", "bg-verdigris", "bg-periwinkle", "bg-tan"];
 const column = "px-6 md:pl-[17vw] md:pr-[12vw]";

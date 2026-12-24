@@ -20,9 +20,16 @@ const gloock = Gloock({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.edwardleedev.com"),
-  title: "Edward Lee — Software Engineer · Artist · Architect",
+  title: "Edward Lee: Artist, Architect, Engineer",
   description:
-    "Portfolio of Edward Lee — founder and CTO of CardDojo, full-stack engineer, and artist. Past work includes Knoxlabs and Muffin Technologies.",
+    "Founder and CTO of CardDojo. I design and build web and mobile products, with a background in fine art and architecture.",
+  // Title and description are left out here so each page's own are used in its share card.
+  openGraph: {
+    type: "website",
+    siteName: "Edward Lee",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Edward Lee: Artist, Architect, Engineer" }],
+  },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
     shortcut: "/favicon.ico",

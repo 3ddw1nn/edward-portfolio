@@ -21,13 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPostBySlug(slug).catch(() => null);
   if (!post) return { title: "Post not found" };
   const url = `/blog/${slug}`;
-  const images = post.coverImage ? [post.coverImage] : undefined;
+  const images = [post.coverImage || "/og.jpg"];
   return {
     title: `${post.title} — Edward Lee`,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: { type: "article", title: post.title, description: post.excerpt, url, images, modifiedTime: post.updatedAt },
-    twitter: { card: images ? "summary_large_image" : "summary" },
   };
 }
 

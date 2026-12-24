@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import { projects } from "@/data/projects";
 import { AppsHero } from "./AppsHero";
 import type { AppProject } from "@/types";
+
+export const metadata: Metadata = {
+  title: "Apps — Edward Lee",
+  description: `${projects.length} web and mobile products I've built, including CardDojo, Post Train, Bloom Studios and the Knoxlabs partner portal.`,
+  alternates: { canonical: "/portfolio/applications" },
+};
 
 type Size = "lead" | "large" | "small";
 
