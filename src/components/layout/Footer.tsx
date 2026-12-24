@@ -7,15 +7,31 @@ const links = [
   { label: "Illustration", href: "/portfolio/illustrations", hover: "hover:text-vermilion", arrow: "text-vermilion" },
   { label: "Architecture", href: "/portfolio/architecture", hover: "hover:text-periwinkle", arrow: "text-periwinkle" },
   { label: "Blog", href: "/blog", hover: "hover:text-verdigris", arrow: "text-verdigris" },
-  { label: "GitHub", href: "https://github.com/3ddw1nn", hover: "hover:text-tan", arrow: "text-tan" },
+];
+const profiles = [
+  { label: "GitHub", href: "https://github.com/3ddw1nn" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/edventuretech" },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-pitch px-6 pb-16 pt-24 md:pb-24 md:pl-[17vw] md:pr-[12vw] md:pt-40">
-      <h2 className="label">Connect</h2>
-      <div className="mt-10 grid gap-14 lg:grid-cols-[1.4fr_1fr]">
-        <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2">
+    <footer id="contact" className="bg-pitch px-6 pb-16 pt-24 md:pb-24 md:pl-[17vw] md:pr-[12vw] md:pt-40">
+      <h2 className="label">Contact</h2>
+      <div className="mt-10 grid gap-14 lg:grid-cols-2">
+        <div>
+          <CopyEmail />
+          <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-1">
+            {profiles.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 font-display text-4xl leading-tight transition-colors hover:text-vermilion">
+                  <ArrowUpRight className="h-5 w-5" aria-hidden />
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="grid content-start gap-x-10 gap-y-1 sm:grid-cols-2">
           {links.map((l) => (
             <li key={l.label}>
               <Link href={l.href} className={`inline-flex items-center gap-3 font-display text-4xl leading-tight transition-colors ${l.hover}`}>
@@ -25,11 +41,8 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <div>
-          <CopyEmail />
-          <p className="mt-8 text-tan/75">Edward Lee © {new Date().getFullYear()}, Los Angeles</p>
-        </div>
       </div>
+      <p className="mt-14 text-tan/75">Edward Lee © {new Date().getFullYear()}, Los Angeles</p>
     </footer>
   );
 }

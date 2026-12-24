@@ -1,7 +1,7 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
-import { PageHeader } from "@/components/shared/PageHeader";
 import { projects } from "@/data/projects";
+import { AppsHero } from "./AppsHero";
 import type { AppProject } from "@/types";
 
 type Size = "lead" | "large" | "small";
@@ -110,10 +110,10 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 export default function ApplicationsPage() {
   return (
     <div className="bg-pitch">
-      <PageHeader title="Apps" scene="machine" color="text-mustard">
+      <AppsHero>
         I learned to code before AI tools existed, which means I know what&apos;s happening under the hood. I can leverage
         AI to work faster, but I&apos;m not dependent on it.
-      </PageHeader>
+      </AppsHero>
 
       <div className="px-4 pt-16 md:px-14 md:pt-24">
         <Project project={lead} size="lead" />

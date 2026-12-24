@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
 import { TitleSequence } from "@/components/sections/TitleSequence";
 import { RevealText } from "@/components/shared/RevealText";
@@ -15,11 +17,10 @@ const work: Row[] = [
 ];
 
 const history = [
-  ["Now", "Open to engineering roles", "Full-time and contract, Los Angeles"],
-  ["2026", "CardDojo", "Trading card marketplace"],
-  ["2025", "Knoxlabs VR Partner Portal", "Orders, logistics and support for headset partners"],
-  ["2022", "Residential design", "Ten house concepts across the US"],
-  ["2019", "Illustration and sculpture", "Trained at Pratt Institute and California College of the Arts"],
+  ["Now", "Founder and CTO, CardDojo", "Trading card marketplace", "https://carddojo.app"],
+  ["2025", "Knoxlabs VR Partner Portal", "Orders, logistics and support for headset partners", "https://dashboard.knoxlabs.com/"],
+  ["2022", "Residential design", "Ten house concepts across the US", "/portfolio/architecture"],
+  ["2019", "Illustration and sculpture", "Trained at Pratt Institute and California College of the Arts", "/portfolio/illustrations"],
 ];
 
 const apps: Row[] = projects.slice(0, 6).map((p, i) => ({
@@ -38,7 +39,7 @@ export default function Home() {
         <div className={`relative ${column}`}>
           <h2 className="label mb-8">About me</h2>
           <RevealText
-            text="I'm a *self-taught* engineer with a background in fine art and architecture, building products that feel as good as they work."
+            text="I'm the *founder and CTO* of CardDojo, a self-taught engineer with a background in fine art and architecture."
             under="I learned to draw, then to draft, then to code. I don't separate aesthetics from function."
             accent="text-vermilion"
             underColor="bg-vermilion"
@@ -69,13 +70,23 @@ export default function Home() {
         <div className="relative overflow-x-clip py-24 md:py-40">
           <h2 className={`${column} label relative mb-8`}>History</h2>
           <ol className="relative border-b border-tan/20">
-            {history.map(([when, what, where]) => (
-              <li key={when} className={`${column} grid gap-1 border-t border-tan/20 py-8 md:grid-cols-[14rem_1fr] md:py-10`}>
-                <span className="from-left font-display text-3xl md:text-4xl">{when}</span>
-                <div className="from-right">
-                  <p className="font-display text-3xl leading-tight md:text-4xl">{what}</p>
-                  <p className="mt-2 text-lg text-tan/75">{where}</p>
-                </div>
+            {history.map(([when, what, where, href], i) => (
+              <li key={when} className="border-t border-tan/20">
+                <Link
+                  href={href}
+                  {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="group relative block hover:text-pitch focus-visible:text-pitch focus-visible:outline-none"
+                >
+                  <div aria-hidden className={`absolute inset-0 transition-[clip-path] duration-300 ease-out [clip-path:inset(50%_0)] group-hover:[clip-path:inset(0)] group-focus-visible:[clip-path:inset(0)] ${bands[i]}`} />
+                  <div className={`${column} relative grid items-center gap-1 py-8 md:grid-cols-[14rem_1fr_auto] md:py-10`}>
+                    <span className="from-left self-start font-display text-3xl md:text-4xl">{when}</span>
+                    <div className="from-right">
+                      <p className="font-display text-3xl leading-tight md:text-4xl">{what}</p>
+                      <p className="mt-2 text-lg opacity-75 group-hover:opacity-100 group-focus-visible:opacity-100">{where}</p>
+                    </div>
+                    <ArrowUpRight aria-hidden className="h-8 w-8 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 max-md:absolute max-md:right-6 max-md:top-9 max-md:h-6 max-md:w-6" />
+                  </div>
+                </Link>
               </li>
             ))}
           </ol>
@@ -101,7 +112,7 @@ export default function Home() {
         <TitleSequence />
       </section>
 
-      <section id="contact" className="clicks relative h-[260svh] text-pitch motion-reduce:h-[100svh]">
+      <section className="clicks relative h-[260svh] text-pitch motion-reduce:h-[100svh]">
         <div className="sticky top-0 flex h-[100svh] flex-col items-center justify-center overflow-hidden px-4 text-center">
           {["bg-vermilion", "bg-mustard", "bg-tan"].map((color, i) => (
             <div key={color} aria-hidden className={`click-circle absolute left-1/2 top-1/2 -ml-[75vmax] -mt-[75vmax] h-[150vmax] w-[150vmax] rounded-full ${color}`} style={{ "--i": i } as React.CSSProperties} />

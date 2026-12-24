@@ -36,3 +36,15 @@ export const illustrations: Illustration[] = [
   { id: 33, title: "Akira Ink", description: "Ink-style illustration inspired by the iconic anime film Akira, focusing on line work and composition.", medium: "Digital Ink Drawing", year: "2021", src: "/art/AkiraInk.webp", aspectRatio: 1.333 },
   { id: 34, title: "Akira", description: "Full-color illustration inspired by the groundbreaking anime film Akira, capturing its distinctive visual style.", medium: "Digital Painting", year: "2021", src: "/art/Akira.webp", aspectRatio: 1.333 },
 ];
+
+const pieces = (...ids: number[]) => ids.map((id) => illustrations.find((i) => i.id === id)!);
+
+/** The rooms of the gallery, in the order you walk past them. */
+export const collections: { title: string; items: Illustration[] }[] = [
+  { title: "Strange Worlds", items: pieces(28, 3, 15, 16, 17, 23, 22) },
+  { title: "Fan Art", items: pieces(34, 33, 10, 27) },
+  { title: "Portraits", items: pieces(24, 21, 32, 6, 14, 31, 7) },
+  { title: "Print & Product", items: pieces(9, 2, 8, 5, 26) },
+  { title: "Characters", items: pieces(1, 20, 19, 18, 25, 4, 30, 29) },
+  { title: "Sculpture", items: pieces(13, 12, 11) },
+];

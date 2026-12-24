@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { archProjects } from "@/data/architecture";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { TempleHeader } from "./TempleHeader";
 
 export default function ArchitecturePage() {
   return (
     <div className="bg-pitch">
-      <PageHeader title="Architecture" scene="tower" color="text-periwinkle">
+      <TempleHeader>
         10 residential design concepts across the US, where form meets function and space tells a story.
-      </PageHeader>
+      </TempleHeader>
 
       <div className="space-y-24 py-24 md:space-y-40 md:py-36">
         {archProjects.map((p, i) => (

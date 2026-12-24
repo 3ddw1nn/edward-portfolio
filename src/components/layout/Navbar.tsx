@@ -9,7 +9,7 @@ const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Work", href: "/#work" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -22,7 +22,7 @@ export function Navbar() {
     setSection("");
     // Highlight whichever homepage section crosses the middle of the screen
     const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setSection(`/#${e.target.id}`)),
+      (entries) => entries.forEach(({ isIntersecting, target: { id } }) => setSection((now) => (isIntersecting ? `/#${id}` : now === `/#${id}` ? "" : now))),
       { rootMargin: "-50% 0px -50% 0px" },
     );
     document.querySelectorAll("section[id]").forEach((s) => seen.observe(s));
@@ -40,7 +40,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between bg-gradient-to-b from-pitch to-transparent p-6 md:bg-none md:px-14 md:pt-12">
+      <header className={`pointer-events-none fixed inset-x-0 top-0 flex ${menuOpen ? "z-[60]" : "z-50"} items-start justify-between bg-gradient-to-b from-pitch to-transparent p-6 md:bg-none md:px-14 md:pt-12`}>
         <Link
           href="/"
           aria-label="Edward Lee, home"
