@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { projects } from "@/data/projects";
 import type { AppProject } from "@/types";
 
@@ -11,12 +11,9 @@ const [lead, ...others] = projects;
 const large = others.slice(0, 4);
 const small = others.slice(4);
 
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
-
 const titleSize: Record<Size, string> = {
-  lead: "text-4xl md:text-5xl",
-  large: "text-2xl md:text-3xl",
+  lead: "text-4xl md:text-6xl",
+  large: "text-2xl md:text-4xl",
   small: "text-xl",
 };
 
@@ -42,7 +39,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
     />
   );
   const frame =
-    "group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-900 ring-1 ring-inset ring-white/15 md:rounded-3xl";
+    "group relative block aspect-[4/3] overflow-hidden border-[5px] border-pitch bg-pitch";
 
   return (
     <article className={isLead ? "grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-start" : ""}>
@@ -59,12 +56,12 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 
       <div className={isLead ? "lg:col-span-4 lg:pt-4" : "mt-6"}>
         <div className="flex items-baseline justify-between gap-4">
-          <h2 className={`font-semibold leading-tight tracking-[-0.03em] text-balance ${titleSize[size]}`}>
+          <h2 className={`font-display leading-tight text-balance ${titleSize[size]}`}>
             {title}
           </h2>
-          <span className="shrink-0 text-sm tabular-nums text-white/60">{year}</span>
+          <span className="shrink-0 tabular-nums">{year}</span>
         </div>
-        <p className={`mt-3 max-w-[60ch] leading-relaxed text-white/70 ${isLead ? "text-lg" : ""}`}>
+        <p className={`mt-3 max-w-[60ch] leading-relaxed ${isLead ? "text-xl" : "text-lg"}`}>
           {description}
         </p>
 
@@ -73,9 +70,7 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-6 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-              isLead ? "bg-white text-black hover:bg-white/85" : "bg-white/10 hover:bg-white hover:text-black"
-            } ${focusRing}`}
+            className="mt-6 inline-flex -skew-x-6 items-center gap-2 bg-pitch px-5 py-3 font-semibold text-bone transition-colors hover:bg-blood hover:text-white"
           >
             {url.includes("github.com") ? "View code" : "Visit site"}
             <span className="sr-only"> for {title}</span>
@@ -83,9 +78,9 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
           </a>
         )}
 
-        <details className="group/details mt-6 border-t border-white/15 [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden motion-safe:[&::details-content]:[transition:height_300ms_ease-out,content-visibility_300ms_allow-discrete] [&[open]::details-content]:h-auto">
+        <details className="group/details mt-6 border-t-2 border-pitch [interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-hidden motion-safe:[&::details-content]:[transition:height_300ms_ease-out,content-visibility_300ms_allow-discrete] [&[open]::details-content]:h-auto">
           <summary
-            className={`flex cursor-pointer list-none items-center justify-between py-4 text-sm font-medium text-white/70 transition-colors hover:text-white [&::-webkit-details-marker]:hidden ${focusRing}`}
+            className="flex cursor-pointer list-none items-center justify-between py-4 font-semibold [&::-webkit-details-marker]:hidden"
           >
             <span>
               Details<span className="sr-only"> about {title}</span>
@@ -95,15 +90,15 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
               aria-hidden
             />
           </summary>
-          <div className="max-w-[70ch] space-y-5 pb-4 pt-1 text-[0.9375rem] leading-relaxed text-white/70">
+          <div className="max-w-[70ch] space-y-5 pb-4 pt-1 leading-relaxed">
             <p>{longDescription}</p>
-            <ul className="list-disc space-y-1.5 pl-5 marker:text-white/40">
+            <ul className="list-disc space-y-1.5 pl-5 marker:text-blood">
               {features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
             <p>
-              <span className="font-medium text-white">Built with</span> {technologies.join(", ")}
+              <span className="font-bold">Built with</span> {technologies.join(", ")}
             </p>
           </div>
         </details>
@@ -114,33 +109,24 @@ function Project({ project, size }: { project: AppProject; size: Size }) {
 
 export default function ApplicationsPage() {
   return (
-    <div className="w-full min-h-screen bg-black font-sans text-white selection:bg-white selection:text-black">
-      <div className="container mx-auto px-4 pb-24 pt-28 md:px-6 md:pb-32 md:pt-32">
-        <Link
-          href="/#work"
-          className={`group rounded-sm inline-flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white ${focusRing}`}
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden />
-          Back to work
-        </Link>
+    <div className="bg-bone text-pitch">
+      <PageHeader title="Apps" scene="ship" tag="bg-sulfur text-pitch">
+        I learned to code before AI tools existed, which means I know what&apos;s happening under the hood. I can leverage
+        AI to work faster, but I&apos;m not dependent on it.
+      </PageHeader>
 
-        <header className="mb-12 mt-8 grid gap-6 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <h1 className="text-6xl font-semibold leading-none tracking-[-0.04em] md:text-8xl lg:col-span-8">Apps</h1>
-          <p className="max-w-[60ch] leading-relaxed text-white/70 lg:col-span-4">
-            I learned to code before AI tools existed — which means I know what&apos;s happening
-            under the hood. I can leverage AI to work faster, but I&apos;m not dependent on it.
-          </p>
-        </header>
-
+      <div className="bg-sulfur px-4 py-20 md:px-10 md:py-28">
         <Project project={lead} size="lead" />
+      </div>
 
-        <div className="mt-20 grid items-start gap-x-10 gap-y-16 md:mt-28 md:grid-cols-2 md:gap-y-20">
+      <div className="px-4 py-20 md:px-10 md:py-32">
+        <div className="grid items-start gap-x-12 gap-y-20 md:grid-cols-2 md:gap-y-28">
           {large.map((project) => (
             <Project key={project.id} project={project} size="large" />
           ))}
         </div>
 
-        <div className="mt-20 grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-28 lg:grid-cols-3">
+        <div className="mt-24 grid items-start gap-x-10 gap-y-16 sm:grid-cols-2 md:mt-36 lg:grid-cols-3">
           {small.map((project) => (
             <Project key={project.id} project={project} size="small" />
           ))}

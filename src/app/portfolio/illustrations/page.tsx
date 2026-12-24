@@ -1,111 +1,56 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { illustrations } from "@/data/illustrations";
+import { CompareSlider } from "@/components/shared/CompareSlider";
 import { ImageModal } from "@/components/shared/ImageModal";
+import { PageHeader } from "@/components/shared/PageHeader";
 import type { Illustration } from "@/types";
 
+const pairs = [
+  ["Geisha", "Demon Geisha"],
+  ["Akira Ink", "Akira"],
+].map((pair) => pair.map((title) => illustrations.find((i) => i.title === title)!));
+const wall = illustrations.filter((i) => !pairs.flat().includes(i));
+
 export default function IllustrationsPage() {
-  const [columns, setColumns] = useState(3);
-  const [selectedImage, setSelectedImage] = useState<Illustration | null>(null);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) setColumns(1);
-      else if (window.innerWidth < 1024) setColumns(2);
-      else if (window.innerWidth < 1280) setColumns(3);
-      else setColumns(4);
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const getColumns = () => {
-    const cols = Array.from({ length: columns }, () => [] as Illustration[]);
-    const sorted = [...illustrations].sort((a, b) => b.aspectRatio - a.aspectRatio);
-    sorted.forEach((item, i) => cols[i % columns].push(item));
-    return cols;
-  };
+  const [selected, setSelected] = useState<Illustration | null>(null);
 
   return (
-    <div className="w-full min-h-screen bg-black text-white font-sans">
+    <div className="bg-bone text-pitch">
+      <PageHeader title="Illustration" scene="dragon" tag="bg-pitch text-bone">
+        {illustrations.length} pieces spanning digital painting, concept art, vector design, and sculpture, 2019 to 2022.
+      </PageHeader>
 
-      {/* Header */}
-      <div className="relative z-10 pt-32 pb-16 border-b border-white/10">
-        <div className="container mx-auto px-4 md:px-6">
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 font-brutal text-[10px] tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors duration-200 mb-10 group"
-          >
-            <ArrowLeft className="h-3 w-3 group-hover:-translate-x-1 transition-transform duration-200" />
-            Back to work
-          </Link>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="font-sans text-base md:text-lg text-white/55 tracking-wide">
-              Illustrations
-            </p>
-            <h1 className="font-brutal font-semibold text-5xl md:text-7xl mt-2 text-white tracking-tight leading-none">
-              Digital art
-            </h1>
-            <div className="h-px mt-6 max-w-xs bg-white/25" />
-            <p className="font-sans text-white/55 leading-relaxed max-w-md mt-6">
-              34 pieces spanning digital painting, concept art, vector design, and sculpture
-              photography — 2019 to 2022.
-            </p>
-          </motion.div>
+      <div className="mx-auto max-w-[110rem] px-4 py-20 md:px-10 md:py-28">
+        <h2 className="font-display text-3xl md:text-5xl">Drag to transform</h2>
+        <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 md:gap-12">
+          {pairs.map(([before, after]) => (
+            <CompareSlider key={after.id} before={before} after={after} />
+          ))}
         </div>
-      </div>
 
-      {/* Masonry grid */}
-      <div className="relative z-10 container mx-auto px-4 md:px-6 py-12">
-        <div className="flex gap-3 md:gap-4">
-          {getColumns().map((col, colIdx) => (
-            <div key={colIdx} className="flex-1 flex flex-col gap-3 md:gap-4">
-              {col.map((item, i) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: colIdx * 0.05 + i * 0.04 }}
-                  onClick={() => setSelectedImage(item)}
-                  className="relative overflow-hidden border border-white/10 cursor-pointer group hover:border-white/30 transition-colors duration-300"
-                  style={{ paddingBottom: `${item.aspectRatio * 100}%` }}
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                    <span className="font-brutal font-semibold text-sm text-white">{item.title}</span>
-                    <span className="font-brutal text-[10px] tracking-[0.15em] uppercase text-white/55 mt-1">
-                      {item.medium} · {item.year}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+        <h2 className="mt-24 font-display text-3xl md:mt-36 md:text-5xl">The wall</h2>
+        <div className="mt-8 columns-2 gap-3 md:mt-12 md:columns-3 md:gap-5 xl:columns-4">
+          {wall.map((item) => (
+            <button key={item.id} onClick={() => setSelected(item)} className="group relative mb-3 block w-full overflow-hidden border-4 border-pitch bg-pitch text-left md:mb-5">
+              <Image
+                src={item.src}
+                alt={item.title}
+                width={800}
+                height={Math.round(800 * item.aspectRatio)}
+                className="h-auto w-full transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 hidden -skew-x-6 bg-pitch px-3 py-1.5 font-semibold text-bone opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
+                {item.title}
+              </span>
+            </button>
           ))}
         </div>
       </div>
 
-      {selectedImage && (
-        <ImageModal
-          isOpen={!!selectedImage}
-          onClose={() => setSelectedImage(null)}
-          image={selectedImage}
-        />
-      )}
+      {selected && <ImageModal image={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 }

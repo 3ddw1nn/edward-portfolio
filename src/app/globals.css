@@ -38,162 +38,72 @@
   }
 
   html {
-    background-color: #000;
+    background-color: #0b0a0d;
+    scrollbar-color: #f1eadc #0b0a0d;
   }
 
-  body {
-    position: relative;
-    background-color: transparent;
-    color: var(--foreground);
-    font-family: var(--font-body), "Georgia", "Times New Roman", serif;
-    font-weight: 400;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 
-
-  /* Default reading text inside main (hero overrides with utility classes) */
-  main {
-    font-family: var(--font-body), Georgia, "Times New Roman", serif;
-    color: var(--ink);
-    font-feature-settings: "kern" 1, "liga" 1;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #000;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #333;
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+  ::selection {
+    background: #f6b414;
+    color: #0b0a0d;
   }
 }
 
-@layer components {
-  /* Section label — small Cormorant italic */
-  .type-eyebrow {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: 0.875rem;
-    font-style: italic;
-    color: var(--ink-faint);
-    letter-spacing: 0.01em;
-  }
+/* Slanted cut that clears the screen on every page change */
+.page-cut {
+  position: fixed;
+  inset: 0 -30vw;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(to right, #c81b26 5vw, #0b0a0d 5vw);
+  transform: skewX(-12deg) translateX(130%);
+  animation: page-cut 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
 
-  /* Page / section titles */
-  .type-heading-lg {
-    font-family: var(--font-display), Georgia, serif;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .type-heading-xl {
-    font-family: var(--font-display), Georgia, serif;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-  }
-
-  /* Body copy — Newsreader */
-  .type-body {
-    font-family: var(--font-body), Georgia, serif;
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-
-  @media (min-width: 768px) {
-    .type-body {
-      font-size: 1.0625rem;
-    }
-  }
-
-  .type-body-muted {
-    font-family: var(--font-body), Georgia, serif;
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: var(--ink-muted);
-  }
-
-  @media (min-width: 768px) {
-    .type-body-muted {
-      font-size: 1rem;
-    }
-  }
-
-  .type-label {
-    font-family: var(--font-body), Georgia, serif;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
+@keyframes page-cut {
+  from {
+    transform: skewX(-12deg) translateX(0);
   }
 }
 
-@layer utilities {
-  /* Subtle notebook-style grid on sections */
-  .bg-paper-grid {
-    background-image: radial-gradient(
-      circle,
-      rgba(20, 18, 16, 0.06) 1px,
-      transparent 1px
-    );
-    background-size: 28px 28px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
   }
-
-  .hr-line {
-    height: 1px;
-    background: rgba(20, 18, 16, 0.12);
-  }
-
-  .hr-ink {
-    height: 1px;
-    background: var(--ink);
-    opacity: 0.85;
-  }
-
-  .font-display {
-    font-family: var(--font-display), "Georgia", "Times New Roman", serif;
-  }
-
-  /* Slight ink bleed on large display type */
-  .ink-display {
-    text-shadow: 0 0.02em 0 rgba(20, 18, 16, 0.08);
+  .page-cut {
+    display: none;
   }
 }
 
 /* Blog prose styles */
 .prose-blog {
-  color: rgba(255,255,255,0.88);
-  font-family: var(--font-body), Georgia, serif;
-  font-size: 1.0625rem;
+  color: #ddd6c9;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1.125rem;
   line-height: 1.85;
-  max-width: 100%;
+  max-width: 68ch;
 }
 
 .prose-blog h2 {
-  font-family: var(--font-brutal), sans-serif;
-  font-size: 1.375rem;
-  font-weight: 600;
-  color: #fff;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #f1eadc;
+  line-height: 1.25;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
 
 .prose-blog h3 {
-  font-family: var(--font-brutal), sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #fff;
-  letter-spacing: 0.02em;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #f1eadc;
+  line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -203,15 +113,15 @@
 }
 
 .prose-blog a {
-  color: #e04545;
+  color: #f6b414;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(224,69,69,0.4);
+  text-decoration-color: rgba(246,180,20,0.4);
   transition: text-decoration-color 0.2s;
 }
 
 .prose-blog a:hover {
-  text-decoration-color: rgba(224,69,69,0.9);
+  text-decoration-color: rgba(246,180,20,0.9);
 }
 
 .prose-blog ul {
@@ -221,10 +131,10 @@
 }
 
 .prose-blog ul li {
-  padding-left: 1.25rem;
+  padding-left: 1.75rem;
   position: relative;
   margin-bottom: 0.5rem;
-  color: rgba(255,255,255,0.88);
+  color: #ddd6c9;
 }
 
 .prose-blog ul li::before {
@@ -242,7 +152,7 @@
 
 .prose-blog ol li {
   margin-bottom: 0.5rem;
-  color: rgba(255,255,255,0.88);
+  color: #ddd6c9;
 }
 
 .prose-blog pre {
@@ -257,8 +167,8 @@
 
 .prose-blog code {
   font-size: 0.875em;
-  color: #e04545;
-  background: rgba(224,69,69,0.1);
+  color: #f6b414;
+  background: rgba(246,180,20,0.1);
   padding: 0.15em 0.4em;
   border-radius: 2px;
 }
@@ -271,7 +181,7 @@
 }
 
 .prose-blog blockquote {
-  border-left: 2px solid rgba(224,69,69,0.5);
+  border-left: 2px solid rgba(246,180,20,0.5);
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: rgba(255,255,255,0.75);
@@ -307,25 +217,6 @@
 .prose-blog strong {
   color: #fff;
   font-weight: 600;
-}
-
-/* Legacy dot grid — ink on paper */
-.bg-dot-grid {
-  background-image: radial-gradient(
-    circle,
-    rgba(20, 18, 16, 0.07) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
-}
-
-.bg-dot-grid-sm {
-  background-image: radial-gradient(
-    circle,
-    rgba(20, 18, 16, 0.05) 1px,
-    transparent 1px
-  );
-  background-size: 20px 20px;
 }
 
 /* Container styles */

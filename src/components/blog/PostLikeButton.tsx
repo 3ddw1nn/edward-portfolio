@@ -82,7 +82,7 @@ export function PostLikeButton({ slug, initialLikeCount, size = "inline" }: Prop
         onClick={toggle}
         disabled={loading || pending}
         className={cn(
-          "inline-flex items-center font-brutal uppercase tracking-wide transition-colors disabled:opacity-50",
+          "inline-flex items-center font-sans uppercase tracking-wide transition-colors disabled:opacity-50",
           hero
             ? "gap-2.5 rounded-md border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-[11px] tracking-[0.12em] text-white/50 hover:border-white/16 hover:bg-white/[0.04] hover:text-white/70"
             : "gap-2 rounded-md border border-white/15 bg-white/[0.03] px-3 py-2 text-xs text-white/70 hover:border-white/25 hover:bg-white/[0.06] hover:text-white"

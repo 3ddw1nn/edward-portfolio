@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, MessageCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getPostBySlug } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/render-markdown";
 import { getSinglePostEngagement } from "@/lib/engagement";
@@ -36,82 +36,36 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }));
 
   return (
-    <div className="w-full min-h-screen bg-black text-white">
-
-      {/* Hero header — gradient fade */}
-      <div className="relative pt-28 pb-16 bg-gradient-to-b from-white/[0.04] to-transparent">
-        <div className="container mx-auto px-4 md:px-8 max-w-3xl">
-
-          {/* Nav row */}
-          <div className="flex items-center justify-between mb-12 gap-4">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-xs text-white/50 hover:text-white transition-colors duration-200 group"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 group-hover:-translate-x-1 transition-transform duration-200" />
-              All posts
-            </Link>
-            <BlogPostAdminToolbar slug={slug} />
-          </div>
-
-          {/* Tags */}
-          {post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[11px] font-medium tracking-wide px-3 py-1 rounded-md border border-white/20 text-white/70"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Title */}
-          <h1 className="font-brutal text-4xl md:text-6xl font-semibold text-white leading-[1.05] tracking-tight mb-6">
-            {post.title}
-          </h1>
-
-          {/* Excerpt */}
-          {post.excerpt && (
-            <p className="text-lg text-white/60 leading-relaxed mb-8 max-w-2xl">
-              {post.excerpt}
-            </p>
-          )}
-
-          {/* Meta row */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-6 border-t border-white/10">
-            <div
-              className="flex items-center gap-1.5 text-xs text-white/50"
-              title={`Last updated ${formatPostDateTime(post.updatedAt)}`}
-            >
-              <Calendar className="h-3.5 w-3.5" />
-              {formatPostDate(post.updatedAt)}
-            </div>
-            <div className="w-px h-3 bg-white/15 hidden sm:block" />
-            <div className="flex items-center gap-1.5 text-xs text-white/50">
-              <Clock className="h-3.5 w-3.5" />
-              {post.readTime}
-            </div>
-            <div className="w-px h-3 bg-white/15 hidden sm:block" />
-            <div className="flex items-center gap-1.5 text-xs text-white/50">
-              <MessageCircle className="h-3.5 w-3.5" />
-              {engagement.commentCount} comment{engagement.commentCount === 1 ? "" : "s"}
-            </div>
-          </div>
+    <div className="min-h-screen bg-pitch text-bone">
+      <header className="bg-blood px-4 pb-14 pt-28 text-white md:px-10 md:pb-20 md:pt-36">
+        <div className="flex items-center justify-between gap-4">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-lg font-semibold underline-offset-4 hover:underline">
+            <ArrowLeft className="h-5 w-5" aria-hidden />
+            All posts
+          </Link>
+          <BlogPostAdminToolbar slug={slug} />
         </div>
-      </div>
+        <h1 className="mt-10 max-w-[22ch] text-balance font-display text-[clamp(2.1rem,6vw,5.75rem)] leading-[1.1]">{post.title}</h1>
+        {post.excerpt && <p className="mt-6 max-w-[60ch] text-xl leading-relaxed">{post.excerpt}</p>}
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-1 text-lg">
+          <span title={`Last updated ${formatPostDateTime(post.updatedAt)}`}>{formatPostDate(post.updatedAt)}</span>
+          <span>{post.readTime}</span>
+          <span>
+            {engagement.commentCount} comment{engagement.commentCount === 1 ? "" : "s"}
+          </span>
+          {post.tags.length > 0 && <span>{post.tags.join(", ")}</span>}
+        </p>
+      </header>
 
       {/* Article body */}
-      <div className="container mx-auto px-4 md:px-8 max-w-3xl py-14">
+      <div className="mx-auto max-w-3xl px-4 py-16 md:px-8 md:py-24">
         <div
           className="prose-blog"
           dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
         />
 
         <section className="mt-12 border-t border-white/[0.06] pt-8" aria-label="Post reactions">
-          <p className="font-brutal text-[9px] uppercase tracking-[0.2em] text-white/35">
+          <p className="text-lg font-semibold">
             Enjoyed this post?
           </p>
           <div className="mt-2.5">

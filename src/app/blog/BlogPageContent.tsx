@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, ChevronDown, Heart, MessageCircle, Search, X } from "lucide-react";
-import { motion } from "framer-motion";
+import { ChevronDown, Heart, MessageCircle, Search, X } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
 import type { PostEngagement } from "@/lib/engagement";
 
 import { formatPostDate, formatPostDateTime } from "@/lib/format-date";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { Pagination } from "@/components/ui/Pagination";
 
 const BLOG_PAGE_SIZE = 10;
@@ -134,61 +134,13 @@ export function BlogPageContent({
   const hasQuery = query.trim().length > 0;
 
   return (
-    <div className="w-full min-h-screen bg-black text-white font-sans">
-
-      {/* Hero header */}
-      <div className="relative w-full h-[70vh] min-h-[480px] flex flex-col justify-end overflow-hidden">
-        <motion.div
-          className="absolute inset-0 z-0"
-          initial={{ scale: 1.08, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.6, ease: [0.25, 0.1, 0.25, 1] }}
-          style={{
-            backgroundImage: "url('/images/blog-background.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center 25%",
-          }}
-        />
-
-        <motion.div
-          className="absolute inset-0 z-[1] bg-gradient-to-b from-black/70 via-black/30 to-black"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        />
-
-        <div className="relative z-[2] container mx-auto px-4 md:px-6 pb-14 md:pb-20">
-          <div className="overflow-hidden">
-            <motion.h1
-              className="font-brutal font-semibold text-5xl md:text-8xl text-white tracking-tight leading-none mb-6"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Blog
-            </motion.h1>
-          </div>
-
-          <motion.div
-            className="h-px max-w-xs bg-white/25 mb-6"
-            initial={{ scaleX: 0, originX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.75, ease: "easeOut" }}
-          />
-
-          <motion.p
-            className="font-sans text-white/60 leading-relaxed max-w-md text-sm md:text-base"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.85, ease: "easeOut" }}
-          >
-            Notes on engineering, design systems, mobile development, and the overlap between code and craft.
-          </motion.p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-pitch text-bone">
+      <PageHeader title="Blog" scene="swordsman" tag="bg-bone text-pitch">
+        Notes on engineering, design systems, mobile development, and the overlap between code and craft.
+      </PageHeader>
 
       {/* Search bar */}
-      <div className="relative z-10 container mx-auto px-4 md:px-6 pt-8">
+      <div hidden={allPosts.length === 0} className="px-4 pt-12 md:px-10 md:pt-16">
         <form
           onSubmit={handleSubmit}
           role="search"
@@ -196,7 +148,7 @@ export function BlogPageContent({
         >
           <div className="relative flex-1 sm:max-w-md">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bone/70"
               aria-hidden
             />
             <input
@@ -205,14 +157,14 @@ export function BlogPageContent({
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Search by title or tag…"
               aria-label="Search posts"
-              className="w-full rounded-md border border-white/15 bg-white/[0.04] py-2.5 pl-9 pr-9 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-white/35 focus:bg-white/[0.06]"
+              className="w-full border-2 border-bone bg-transparent py-3 pl-10 pr-9 text-base text-bone placeholder:text-bone/65 focus:border-sulfur"
             />
             {draft && (
               <button
                 type="button"
                 onClick={handleClearInput}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-white/45 transition hover:bg-white/10 hover:text-white"
+                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-bone transition hover:text-sulfur"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
               </button>
@@ -228,7 +180,7 @@ export function BlogPageContent({
                   if (isSortKey(e.target.value)) handleSortChange(e.target.value);
                 }}
                 aria-label="Sort posts"
-                className="appearance-none rounded-md border border-white/15 bg-white/[0.04] pl-4 pr-10 py-2 text-xs font-medium uppercase tracking-[0.15em] text-white outline-none transition hover:border-white/30 focus:border-white/35"
+                className="appearance-none border-2 border-bone bg-pitch py-3 pl-4 pr-10 text-base font-semibold text-bone focus:border-sulfur"
                 style={{ colorScheme: "dark" }}
               >
                 {SORT_OPTIONS.map((opt) => (
@@ -239,10 +191,10 @@ export function BlogPageContent({
               </select>
               <ChevronDown
                 aria-hidden
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-white/60"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-bone"
               />
             </label>
-            <p className="font-brutal text-[10px] tracking-[0.18em] uppercase text-white/35">
+            <p className="text-base text-bone/80">
               {hasQuery
                 ? `${totalFiltered} match${totalFiltered === 1 ? "" : "es"} for “${query}”`
                 : `${totalFiltered} post${totalFiltered === 1 ? "" : "s"}`}
@@ -251,7 +203,7 @@ export function BlogPageContent({
               <button
                 type="button"
                 onClick={handleShowAll}
-                className="font-brutal text-[10px] tracking-[0.2em] uppercase text-white/70 underline-offset-4 transition hover:text-white hover:underline"
+                className="font-semibold text-sulfur underline underline-offset-4 hover:text-bone"
               >
                 Show all posts
               </button>
@@ -261,88 +213,53 @@ export function BlogPageContent({
       </div>
 
       {/* Posts list */}
-      <div id="posts-list" className="relative z-10 container mx-auto px-4 md:px-6 scroll-mt-4">
+      <div id="posts-list" className="scroll-mt-20 px-4 pt-6 md:px-10">
         {pagePosts.length === 0 ? (
           <div className="py-24 text-center">
-            <p className="text-sm text-white/55">
-              No posts match{" "}
-              <span className="font-mono text-white">“{query}”</span>.
+            <p className="text-lg">
+              {hasQuery ? `No posts match “${query}”.` : "No posts yet."}
             </p>
+            {hasQuery && (
             <button
               type="button"
               onClick={handleShowAll}
-              className="mt-4 font-brutal text-[10px] tracking-[0.2em] uppercase text-white/70 underline-offset-4 transition hover:text-white hover:underline"
+              className="mt-4 font-semibold text-sulfur underline underline-offset-4 hover:text-bone"
             >
               Show all posts
             </button>
+            )}
           </div>
         ) : (
           pagePosts.map((post) => (
             <div key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5 sm:gap-6 py-10 border-b border-white/10 hover:border-white/30 transition-colors duration-300"
+                className="group -mx-4 grid items-center gap-6 border-b-2 border-bone/25 px-4 py-10 transition-colors duration-200 hover:bg-bone hover:text-pitch md:-mx-10 md:grid-cols-[16rem_1fr] md:gap-10 md:px-10"
               >
-                {post.coverImage && (
-                  <div className="relative w-full sm:w-40 md:w-48 aspect-[16/10] sm:aspect-square shrink-0 overflow-hidden rounded-md border border-white/10 bg-white/[0.02]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={post.coverImage}
-                      alt=""
-                      loading="lazy"
-                      className="h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
-                    />
-                  </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-3 mb-3">
-                    {post.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-brutal text-[9px] tracking-[0.2em] uppercase text-white/40 border border-white/15 rounded-md px-2 py-0.5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <h2 className="font-brutal font-semibold text-xl md:text-2xl text-white tracking-tight group-hover:text-white/85 transition-colors duration-300 mb-3">
-                    {post.title}
-                  </h2>
-                  <p className="font-sans text-white/50 leading-relaxed text-sm max-w-2xl">
-                    {post.excerpt}
-                  </p>
+                <div className="aspect-[16/10] overflow-hidden bg-blood max-md:empty:hidden">
+                  {post.coverImage && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={post.coverImage} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  )}
                 </div>
-
-                <div className="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-2 shrink-0 sm:pt-1">
-                  <span
-                    className="font-brutal text-[10px] tracking-[0.15em] uppercase text-white/35"
-                    title={`Last updated ${formatPostDateTime(post.updatedAt)}`}
-                  >
-                    {formatPostDate(post.updatedAt)}
-                  </span>
-                  <span className="font-brutal text-[10px] tracking-[0.15em] uppercase text-white/35">
-                    {post.readTime}
-                  </span>
-                  {(() => {
-                    const e = engagement[post.slug] ?? {
-                      commentCount: 0,
-                      likeCount: 0,
-                      liked: false,
-                    };
-                    return (
-                      <div className="flex items-center gap-3 font-brutal text-[10px] tracking-[0.12em] uppercase text-white/40">
-                        <span className="inline-flex items-center gap-1" title="Comments">
-                          <MessageCircle className="h-3.5 w-3.5 text-white/35" aria-hidden />
-                          {e.commentCount}
-                        </span>
-                        <span className="inline-flex items-center gap-1" title="Likes">
-                          <Heart className="h-3.5 w-3.5 text-white/35" aria-hidden />
-                          {e.likeCount}
-                        </span>
-                      </div>
-                    );
-                  })()}
-                  <ArrowUpRight className="h-4 w-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 hidden sm:block" />
+                <div className="min-w-0">
+                  <h2 className="max-w-[28ch] font-display text-2xl leading-snug md:text-4xl md:leading-tight">{post.title}</h2>
+                  <p className="mt-3 max-w-[65ch] text-lg leading-relaxed">{post.excerpt}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-bone/75 group-hover:text-pitch">
+                    <span title={`Last updated ${formatPostDateTime(post.updatedAt)}`}>{formatPostDate(post.updatedAt)}</span>
+                    <span>{post.readTime}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MessageCircle className="h-4 w-4" aria-hidden />
+                      {engagement[post.slug]?.commentCount ?? 0}
+                      <span className="sr-only">comments</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Heart className="h-4 w-4" aria-hidden />
+                      {engagement[post.slug]?.likeCount ?? 0}
+                      <span className="sr-only">likes</span>
+                    </span>
+                    {post.tags.length > 0 && <span>{post.tags.join(", ")}</span>}
+                  </div>
                 </div>
               </Link>
             </div>

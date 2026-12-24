@@ -44,6 +44,11 @@ export default {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
         },
+        bone: "#f1eadc",
+        blood: "#c81b26",
+        sulfur: "#f6b414",
+        cobalt: "#2742d1",
+        pitch: "#0b0a0d",
         paper: {
           DEFAULT: "#e9e3d8",
           warm: "#f3eee6",
@@ -72,8 +77,6 @@ export default {
         sans: ["var(--font-body)", "Inter", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "Inter", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-        brutal: ["var(--font-brutal)", "system-ui", "sans-serif"],
-        hero: ["var(--font-hero)", "system-ui", "sans-serif"],
       },
       keyframes: {
         blink: {

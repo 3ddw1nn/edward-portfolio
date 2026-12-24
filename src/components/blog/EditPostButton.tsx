@@ -29,7 +29,7 @@ export function EditPostButton({
     <button
       type="button"
       onClick={() => router.push(`/admin?edit=${encodeURIComponent(slug)}`)}
-      className="inline-flex items-center gap-2 font-brutal text-[10px] tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors duration-200"
+      className="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-zinc-300 hover:text-white transition-colors duration-200"
     >
       <Pencil className="h-3 w-3" />
       Edit post

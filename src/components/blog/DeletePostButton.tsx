@@ -39,7 +39,7 @@ export function DeletePostButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 font-brutal text-[10px] tracking-[0.2em] uppercase text-zinc-400 transition-colors duration-200 hover:text-red-400"
+        className="inline-flex items-center gap-2 font-sans text-[10px] tracking-[0.2em] uppercase text-zinc-400 transition-colors duration-200 hover:text-red-400"
       >
         <Trash2 className="h-3 w-3" />
         Delete post
