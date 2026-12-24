@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { collections } from "@/data/gallery";
+import { collections, roomHash, thumb } from "@/data/gallery";
 import type { Illustration } from "@/types";
 
 /*
@@ -290,7 +290,7 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
 
     const hung = pieces.map((p) => {
       const picture = texture()!;
-      if (p.art) load(p.art.src.replace(/^\/(art|arch)\//, "/$1/wall/"), picture);
+      if (p.art) load(thumb(p.art.src), picture);
       return { ...p, picture, label: null as WebGLTexture | null, full: false };
     });
     const fonts = getComputedStyle(document.documentElement);
@@ -337,7 +337,7 @@ export function Gallery({ played, paused, onOpen, onRoom, onFail }: { played: Re
     const goal = { x: 0, z: 0, y: 1.95, yaw: 0 };
     const cam = { ...goal };
     // "/portfolio/gallery#architecture" starts you in that room
-    const door = Math.max(0, collections.findIndex(({ title }) => location.hash === `#${title.toLowerCase().replace(/\W+/g, "-")}`));
+    const door = Math.max(0, collections.findIndex(({ title }) => location.hash === roomHash(title)));
     const entrance = (room: number) => middle + 1.5 - pieces.find((p) => p.room === room)!.s;
     let offset = entrance(door);
     let to = offset;

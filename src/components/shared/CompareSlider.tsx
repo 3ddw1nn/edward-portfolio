@@ -25,7 +25,7 @@ export function CompareSlider({ before, after }: { before: Side; after: Side }) 
           className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
         />
       </div>
-      <figcaption className="mt-4 flex justify-between gap-4 text-lg font-semibold">
+      <figcaption className="mt-2 flex justify-between gap-4 font-semibold leading-snug">
         <span>{before.title}</span>
         <span>{after.title}</span>
       </figcaption>

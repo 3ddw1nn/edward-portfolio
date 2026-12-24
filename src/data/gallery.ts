@@ -55,3 +55,7 @@ export const collections: { title: string; items: Illustration[] }[] = [
   { title: "Sculpture", items: pieces(13, 12, 11) },
   { title: "Architecture", items: pieces(35, 36, 37, 38, 39, 40) },
 ];
+
+export const roomHash = (title: string) => `#${title.toLowerCase().replace(/\W+/g, "-")}`;
+/** The small copy of a picture, for the wall and the list. */
+export const thumb = (src: string) => src.replace(/^\/(art|arch)\//, "/$1/wall/");
