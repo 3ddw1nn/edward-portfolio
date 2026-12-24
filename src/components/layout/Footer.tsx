@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer className="bg-pitch px-6 pb-16 pt-24 md:pb-24 md:pl-[17vw] md:pr-[12vw] md:pt-40">
       <h2 className="label">Connect</h2>
-      <div className="mt-10 grid gap-14 md:grid-cols-[1.4fr_1fr]">
+      <div className="mt-10 grid gap-14 lg:grid-cols-[1.4fr_1fr]">
         <ul className="grid gap-x-10 gap-y-1 sm:grid-cols-2">
           {links.map((l) => (
             <li key={l.label}>

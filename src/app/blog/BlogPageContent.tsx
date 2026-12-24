@@ -7,7 +7,7 @@ import type { PostMeta } from "@/lib/blog";
 import type { PostEngagement } from "@/lib/engagement";
 
 import { formatPostDate, formatPostDateTime } from "@/lib/format-date";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { BlogHero } from "./BlogHero";
 import { Pagination } from "@/components/ui/Pagination";
 
 const BLOG_PAGE_SIZE = 10;
@@ -135,9 +135,7 @@ export function BlogPageContent({
 
   return (
     <div className="min-h-screen bg-pitch text-tan">
-      <PageHeader title="Blog" scene="machine" color="text-verdigris">
-        Notes on engineering, design systems, mobile development, and the overlap between code and craft.
-      </PageHeader>
+      <BlogHero />
 
       {/* Search bar */}
       <div hidden={allPosts.length === 0} className="px-4 pt-12 md:px-14 md:pt-16">
@@ -157,14 +155,14 @@ export function BlogPageContent({
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Search by title or tag…"
               aria-label="Search posts"
-              className="w-full border-2 border-tan bg-transparent py-3 pl-10 pr-9 text-base text-tan placeholder:text-tan/65 focus:border-verdigris"
+              className="w-full border-2 border-tan bg-transparent py-3 pl-10 pr-9 text-base text-tan placeholder:text-tan/65 focus:border-vermilion"
             />
             {draft && (
               <button
                 type="button"
                 onClick={handleClearInput}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-tan transition hover:text-verdigris"
+                className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-tan transition hover:text-vermilion"
               >
                 <X className="h-3.5 w-3.5" aria-hidden />
               </button>
@@ -180,7 +178,7 @@ export function BlogPageContent({
                   if (isSortKey(e.target.value)) handleSortChange(e.target.value);
                 }}
                 aria-label="Sort posts"
-                className="appearance-none border-2 border-tan bg-pitch py-3 pl-4 pr-10 text-base font-semibold text-tan focus:border-verdigris"
+                className="appearance-none border-2 border-tan bg-pitch py-3 pl-4 pr-10 text-base font-semibold text-tan focus:border-vermilion"
                 style={{ colorScheme: "dark" }}
               >
                 {SORT_OPTIONS.map((opt) => (
@@ -203,7 +201,7 @@ export function BlogPageContent({
               <button
                 type="button"
                 onClick={handleShowAll}
-                className="font-semibold text-verdigris underline underline-offset-4 hover:text-tan"
+                className="font-semibold text-vermilion underline underline-offset-4 hover:text-tan"
               >
                 Show all posts
               </button>
@@ -216,14 +214,14 @@ export function BlogPageContent({
       <div id="posts-list" className="scroll-mt-20 px-4 pt-6 md:px-14">
         {pagePosts.length === 0 ? (
           <div className="py-24 text-center">
-            <p className="text-lg">
+            <p className="headline text-[min(11vw,8rem)]">
               {hasQuery ? `No posts match “${query}”.` : "No posts yet."}
             </p>
             {hasQuery && (
             <button
               type="button"
               onClick={handleShowAll}
-              className="mt-4 font-semibold text-verdigris underline underline-offset-4 hover:text-tan"
+              className="mt-4 font-semibold text-vermilion underline underline-offset-4 hover:text-tan"
             >
               Show all posts
             </button>
@@ -234,7 +232,7 @@ export function BlogPageContent({
             <div key={post.slug}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="group -mx-4 grid items-center gap-6 border-b-2 border-tan/25 px-4 py-10 transition-colors duration-200 hover:bg-verdigris hover:text-pitch md:-mx-14 md:grid-cols-[16rem_1fr] md:gap-10 md:px-14"
+                className="group -mx-4 grid items-center gap-6 border-b-2 border-tan/25 px-4 py-10 transition-colors duration-200 hover:bg-vermilion hover:text-pitch md:-mx-14 md:grid-cols-[16rem_1fr] md:gap-10 md:px-14"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-tan/15 max-md:empty:hidden">
                   {post.coverImage && (
