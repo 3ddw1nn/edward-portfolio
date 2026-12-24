@@ -154,8 +154,8 @@
   .letters > span {
     animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .pop-in {
-    animation: pop-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  .painting-in {
+    animation: painting-in 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
@@ -169,9 +169,10 @@
   }
 }
 
-@keyframes pop-in {
+@keyframes painting-in {
   from {
-    transform: translateY(110svh) rotate(12deg);
+    opacity: 0;
+    transform: scale(1.1);
   }
 }
 
