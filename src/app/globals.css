@@ -238,14 +238,6 @@
     animation: pop-color 4s step-end infinite;
     animation-delay: calc(var(--i) * -1s);
   }
-  .reach-left,
-  .reach-right {
-    --away: -7vw;
-    animation: reach 2.6s cubic-bezier(0.45, 0, 0.2, 1) infinite alternate;
-  }
-  .reach-right {
-    --away: 7vw;
-  }
   @supports (animation-timeline: view()) {
     .shot {
       animation: cut linear both;
@@ -305,12 +297,6 @@
   }
   75% {
     background: #8496f2;
-  }
-}
-
-@keyframes reach {
-  from {
-    transform: translateX(var(--away));
   }
 }
 

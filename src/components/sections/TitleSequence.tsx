@@ -4,7 +4,6 @@ const line = (words: string[]) => words.join("  /  ") + "  /  ";
 const third = Math.ceil(codeSkills.length / 3);
 const tapes = [0, 1, 2].map((i) => line(codeSkills.slice(i * third, (i + 1) * third).map((s) => s.title)));
 const programs = line(programSkills.map((s) => s.title));
-const roles = line(["Artist", "Architect", "Engineer"]);
 const label = "label absolute left-6 top-24 z-10 bg-pitch px-4 py-3 text-tan md:left-[17vw] md:top-6";
 
 const Clip = ({ name, className = "", style }: { name: string; className?: string; style?: React.CSSProperties }) => (
@@ -42,7 +41,7 @@ const wall = [
 ];
 
 /**
- * Pop-art collage in four shots, built from Greek marbles and Renaissance paintings (all public domain).
+ * Pop-art collage in three shots, built from Greek marbles and Renaissance paintings (all public domain).
  * Each shot sticks, then the next one cuts over it in rising bars.
  */
 export function TitleSequence() {
@@ -88,24 +87,12 @@ export function TitleSequence() {
         </p>
       </div>
 
-      <div aria-hidden className="shot mb-[60svh] grid grid-cols-2 grid-rows-2 gap-1.5 bg-pitch lg:grid-cols-5 lg:grid-rows-1 lg:gap-3">
+      <div aria-hidden className="shot grid grid-cols-2 grid-rows-2 gap-1.5 bg-pitch lg:grid-cols-5 lg:grid-rows-1 lg:gap-3">
         {wall.map(([name, color, x], i) => (
           <div key={name} className={`relative overflow-hidden ${color}`} style={{ "--i": i / 2 } as React.CSSProperties}>
             <Clip name={`wall-${name}`} className="drift absolute inset-0 h-full w-full object-cover" style={{ animationDelay: `${-i * 1.7}s`, objectPosition: x }} />
           </div>
         ))}
-      </div>
-
-      <div aria-hidden className="shot bg-verdigris">
-        <div className="absolute left-1/2 top-[7svh] h-[min(76svh,90vw)] w-[min(76svh,90vw)] -translate-x-1/2 rounded-full bg-vermilion max-md:top-[18svh]" />
-        <div className="halftone" />
-        <div className="tape headline absolute bottom-[3svh] whitespace-pre text-[clamp(7rem,40svh,28rem)]">{roles.repeat(4)}</div>
-        <div className="reach-left absolute left-0 top-[34svh] w-[50vw]">
-          <Clip name="hand-adam" className="w-full -translate-y-1/2" />
-        </div>
-        <div className="reach-right absolute right-0 top-[34svh] w-[50vw]">
-          <Clip name="hand-god" className="w-full -translate-y-[46%]" />
-        </div>
       </div>
       {/* Room for the last shot to stay pinned */}
       <div className="h-[60svh]" />
