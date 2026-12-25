@@ -79,6 +79,7 @@ export const projects: AppProject[] = [
       "Interactive 3D model viewer on the landing hero (drag-to-rotate doll model)",
       "Device pairing and emulator system for the hardware companion, plus an admin usage dashboard",
     ],
+    url: "https://momo-kappa-ivory.vercel.app",
     screenshotUrl: "/images/projects/momo.webp",
     category: "ai",
   },
